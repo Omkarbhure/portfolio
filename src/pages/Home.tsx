@@ -1,21 +1,15 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { TypingCursor } from "@/components/ui/TypingCursor";
+import { SolarSystem } from "@/components/ui/SolarSystem";
 import { ArrowDown, Linkedin } from "lucide-react";
 import { Seo } from "@/components/Seo";
-import type { MouseEvent as ReactMouseEvent } from "react";
 import { AboutSection } from "./About";
 import { WorkSection } from "./Work";
 import { ResumeSection } from "./Resume";
 import { ContactSection } from "./Contact";
 
 export default function Home() {
-  const handleHeroMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
-    const bounds = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--hero-pointer-x", `${event.clientX - bounds.left}px`);
-    event.currentTarget.style.setProperty("--hero-pointer-y", `${event.clientY - bounds.top}px`);
-  };
-
   return (
     <Layout>
       <Seo
@@ -25,11 +19,9 @@ export default function Home() {
       {/* Hero Section */}
       <section
         id="home"
-        className="hero-section relative flex min-h-[75vh] items-center overflow-hidden bg-grid px-4 py-12 sm:min-h-[80vh] sm:px-6 sm:py-16"
-        onMouseMove={handleHeroMouseMove}
+        className="hero-section relative flex min-h-[75vh] items-center overflow-hidden px-4 py-12 sm:min-h-[80vh] sm:px-6 sm:py-16"
       >
-        <div className="hero-glow hero-glow-main" aria-hidden="true" />
-        <div className="container relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.55fr)]">
+        <div className="container relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(340px,0.8fr)]">
           <div className="max-w-3xl opacity-0 animate-fade-in-up">
             {/* Headline with typing cursor */}
             <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 leading-tight break-words">
@@ -66,6 +58,7 @@ export default function Home() {
               </div>
             </div>
           </div>
+          <SolarSystem />
         </div>
         <a
           href="#about"

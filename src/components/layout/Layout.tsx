@@ -1,4 +1,4 @@
-import { ReactNode } from "react";
+import { MouseEvent as ReactMouseEvent, ReactNode } from "react";
 import { Header } from "./Header";
 import { Footer } from "./Footer";
 
@@ -7,6 +7,11 @@ interface LayoutProps {
 }
 
 export function Layout({ children }: LayoutProps) {
+  const handleMouseMove = (event: ReactMouseEvent<HTMLElement>) => {
+    event.currentTarget.style.setProperty("--cursor-x", `${event.clientX}px`);
+    event.currentTarget.style.setProperty("--cursor-y", `${event.clientY}px`);
+  };
+
   return (
     <div className="flex min-h-screen flex-col">
       <a
@@ -16,7 +21,12 @@ export function Layout({ children }: LayoutProps) {
         Skip to main content
       </a>
       <Header />
-      <main id="main-content" className="flex-1 pt-16">
+      <main
+        id="main-content"
+        className="relative isolate flex-1 bg-grid pt-16"
+        onMouseMove={handleMouseMove}
+      >
+        <div className="cursor-glow" aria-hidden="true" />
         {children}
       </main>
       <Footer />

@@ -144,23 +144,25 @@
     50% { transform: translate(-50%, 5px); }
   }
 
-  .hero-glow {
-    position: absolute;
-    z-index: 0;
+  .cursor-glow {
+    position: fixed;
+    z-index: -1;
     width: clamp(16rem, 40vw, 30rem);
     aspect-ratio: 1;
     border-radius: 9999px;
-    background: radial-gradient(circle, hsl(var(--primary) / 0.24) 0%, hsl(var(--primary) / 0.11) 34%, transparent 70%);
+    background: radial-gradient(circle, hsl(var(--primary) / 0.09) 0%, hsl(var(--primary) / 0.03) 34%, transparent 70%);
     filter: blur(18px);
     pointer-events: none;
-    left: var(--hero-pointer-x, 50%);
-    top: var(--hero-pointer-y, 45%);
+    left: var(--cursor-x, -1000px);
+    top: var(--cursor-y, -1000px);
     transform: translate(-50%, -50%);
     transition: left 80ms ease-out, top 80ms ease-out;
   }
 
-  .hero-glow-main {
-    opacity: 0.9;
+  @media (hover: none) {
+    .cursor-glow {
+      display: none;
+    }
   }
 
   .hero-accent-line {
@@ -175,6 +177,237 @@
     animation: hero-cue-bob 2s ease-in-out infinite;
   }
 
+  @keyframes solar-planet-orbit {
+    from { offset-distance:0%; }
+    to { offset-distance:100%; }
+  }
+
+  .solar-system-card {
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:.55rem;
+    min-height:20rem;
+  }
+  .solar-system-scene {
+    position:relative;
+    width:min(100%, 36rem);
+    aspect-ratio:1;
+    filter:drop-shadow(0 0 2rem hsl(var(--primary) / .08));
+  }
+  .solar-system-scene::before {
+    position:absolute;
+    inset:5%;
+    content:"";
+    border-radius:50%;
+    background:
+      radial-gradient(circle at 18% 24%, hsl(var(--foreground) / .45) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 74% 19%, hsl(var(--foreground) / .35) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 86% 68%, hsl(var(--foreground) / .4) 0 1px, transparent 1.5px),
+      radial-gradient(circle at 25% 78%, hsl(var(--foreground) / .3) 0 1px, transparent 1.5px);
+    opacity:.55;
+    pointer-events:none;
+  }
+  .solar-orbit {
+    position:absolute;
+    inset:0;
+  }
+  .solar-orbit-track {
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:var(--orbit-width);
+    height:var(--orbit-height);
+    border:1px solid hsl(var(--primary) / .26);
+    box-shadow:0 0 8px hsl(var(--primary) / .06);
+    border-radius:50%;
+    transform:translate(-50%, -50%);
+  }
+  .solar-orbit-mercury { --orbit-width:24%; --orbit-height:12%; --orbit-radius-x:12%; --orbit-radius-y:6%; --orbit-duration:8s; }
+  .solar-orbit-venus { --orbit-width:34%; --orbit-height:17%; --orbit-radius-x:17%; --orbit-radius-y:8.5%; --orbit-duration:12s; }
+  .solar-orbit-earth { --orbit-width:44%; --orbit-height:22%; --orbit-radius-x:22%; --orbit-radius-y:11%; --orbit-duration:16s; }
+  .solar-orbit-mars { --orbit-width:54%; --orbit-height:27%; --orbit-radius-x:27%; --orbit-radius-y:13.5%; --orbit-duration:21s; }
+  .solar-orbit-jupiter { --orbit-width:64%; --orbit-height:32%; --orbit-radius-x:32%; --orbit-radius-y:16%; --orbit-duration:30s; }
+  .solar-orbit-saturn { --orbit-width:74%; --orbit-height:37%; --orbit-radius-x:37%; --orbit-radius-y:18.5%; --orbit-duration:38s; }
+  .solar-orbit-uranus { --orbit-width:84%; --orbit-height:42%; --orbit-radius-x:42%; --orbit-radius-y:21%; --orbit-duration:48s; }
+  .solar-orbit-neptune { --orbit-width:94%; --orbit-height:47%; --orbit-radius-x:47%; --orbit-radius-y:23.5%; --orbit-duration:60s; }
+  .solar-planet {
+    position:absolute;
+    top:0;
+    left:0;
+    display:block;
+    width:var(--planet-size, 12px);
+    height:var(--planet-size, 12px);
+    border-radius:50%;
+    offset-path:ellipse(var(--orbit-radius-x) var(--orbit-radius-y) at 50% 50%);
+    offset-anchor:center;
+    offset-distance:0%;
+    offset-rotate:0deg;
+    background-color:var(--planet-base, #aaa);
+    box-shadow:0 0 8px var(--planet-glow, transparent);
+    animation:solar-planet-orbit var(--orbit-duration) linear infinite;
+  }
+  .solar-planet::before {
+    position:absolute;
+    inset:0;
+    content:"";
+    border-radius:50%;
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .6), hsl(0 0% 100% / .14) 22%, transparent 44%),
+      linear-gradient(112deg, transparent 38%, hsl(0 0% 0% / .04) 53%, hsl(0 0% 0% / .58) 100%);
+    box-shadow:
+      inset -4px -3px 7px hsl(0 0% 0% / .72),
+      inset 2px 2px 4px hsl(0 0% 100% / .5);
+    pointer-events:none;
+  }
+  .solar-planet-mercury::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .52), transparent 34%),
+      radial-gradient(circle at 69% 61%, #393532 0 7%, transparent 10%),
+      radial-gradient(circle at 42% 72%, #d2c4b8 0 6%, transparent 9%),
+      radial-gradient(circle at 66% 32%, #4b4540 0 5%, transparent 8%),
+      radial-gradient(circle at 35% 48%, #e1d6cb 0 4%, transparent 7%),
+      linear-gradient(135deg, #c7bdb4, #736b65 72%, #494541);
+  }
+  .solar-planet-mercury {
+    --planet-size:16px;
+    --planet-base:#857b72;
+    --planet-glow:hsl(28 20% 75% / .3);
+  }
+  .solar-planet-venus::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .48), transparent 35%),
+      repeating-linear-gradient(164deg, transparent 0 2px, #f8dca890 2px 3px, #b9784380 4px 5px, transparent 6px 8px),
+      linear-gradient(135deg, #ffe8ad, #dcaa69 57%, #8e5840);
+  }
+  .solar-planet-venus {
+    --planet-size:18px;
+    --planet-base:#d4a467;
+    --planet-glow:hsl(37 83% 70% / .36);
+  }
+  .solar-planet-earth::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .65), transparent 34%),
+      radial-gradient(ellipse at 68% 32%, #ffffffd9 0 6%, transparent 14%),
+      radial-gradient(ellipse at 32% 48%, #75ae62 0 15%, transparent 18%),
+      radial-gradient(ellipse at 68% 67%, #c7a576 0 11%, transparent 15%),
+      radial-gradient(ellipse at 43% 67%, #5f9955 0 8%, transparent 12%),
+      linear-gradient(135deg, #74d8f4, #2583d9 52%, #18326e);
+  }
+  .solar-planet-earth {
+    --planet-size:20px;
+    --planet-base:#2583d9;
+    --planet-glow:hsl(205 100% 68% / .5);
+  }
+  .solar-planet-mars::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .45), transparent 35%),
+      radial-gradient(ellipse at 52% 8%, #fff1d2 0 9%, transparent 15%),
+      linear-gradient(165deg, transparent 0 45%, #702c25 47% 51%, transparent 54%),
+      radial-gradient(circle at 70% 65%, #963d31 0 8%, transparent 12%),
+      linear-gradient(135deg, #f38b62, #c9573c 58%, #742d29);
+  }
+  .solar-planet-mars {
+    --planet-size:17px;
+    --planet-base:#bd503b;
+    --planet-glow:hsl(13 87% 63% / .34);
+  }
+  .solar-planet-jupiter::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .47), transparent 35%),
+      radial-gradient(ellipse at 68% 65%, #b44e37 0 7%, #e29b72 8% 11%, #9d4937 12% 14%, transparent 16%),
+      repeating-linear-gradient(0deg, #885b49 0 2px, #dfc19b 2px 4px, #b26e50 4px 6px, #f0d9b8 6px 9px);
+  }
+  .solar-planet-jupiter {
+    --planet-size:32px;
+    --planet-base:#c29469;
+    --planet-glow:hsl(33 67% 73% / .36);
+  }
+  .solar-planet-saturn::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .5), transparent 35%),
+      repeating-linear-gradient(0deg, transparent 0 3px, #fff0bd9c 3px 4px, #a8815c80 5px 6px, transparent 7px 9px),
+      linear-gradient(135deg, #f5dfad, #c4a46d 58%, #796048);
+  }
+  .solar-planet-saturn {
+    --planet-size:28px;
+    --planet-base:#c4a46d;
+    --planet-glow:hsl(42 72% 73% / .4);
+  }
+  .solar-planet-saturn::after {
+    position:absolute;
+    top:50%;
+    left:50%;
+    z-index:-1;
+    width:165%;
+    height:58%;
+    content:"";
+    border:2px solid hsl(42 72% 78% / .88);
+    border-radius:50%;
+    background:radial-gradient(ellipse, transparent 40%, hsl(37 59% 55% / .42) 43% 48%, transparent 51%);
+    box-shadow:0 0 0 2px hsl(42 53% 62% / .42);
+    transform:translate(-50%, -50%) rotateX(68deg);
+  }
+  .solar-planet-uranus::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .56), transparent 36%),
+      repeating-linear-gradient(0deg, transparent 0 4px, #e4ffff58 4px 5px, #4a9ca380 6px 7px, transparent 8px 10px),
+      linear-gradient(135deg, #c4fff3, #79cbd1 58%, #397487);
+  }
+  .solar-planet-uranus {
+    --planet-size:24px;
+    --planet-base:#79cbd1;
+    --planet-glow:hsl(179 73% 72% / .34);
+  }
+  .solar-planet-uranus::after {
+    position:absolute;
+    top:50%;
+    left:50%;
+    z-index:-1;
+    width:140%;
+    height:44%;
+    content:"";
+    border:1px solid hsl(177 54% 76% / .55);
+    border-radius:50%;
+    transform:translate(-50%, -50%) rotateX(68deg);
+  }
+  .solar-planet-neptune::before {
+    background:
+      radial-gradient(ellipse at 28% 22%, hsl(0 0% 100% / .55), transparent 35%),
+      radial-gradient(ellipse at 65% 62%, #b7d3ff 0 6%, #274888 8% 11%, transparent 15%),
+      repeating-linear-gradient(0deg, transparent 0 4px, #b5d4ff70 4px 5px, #243e8d70 6px 7px, transparent 8px 10px),
+      linear-gradient(135deg, #7a9fff, #3156c5 64%, #14235e);
+  }
+  .solar-planet-neptune {
+    --planet-size:24px;
+    --planet-base:#3156c5;
+    --planet-glow:hsl(223 100% 71% / .42);
+  }
+  .solar-system-sun {
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:3rem;
+    aspect-ratio:1;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff7c2 0%, #ffc247 28%, #f37b23 64%, #a83b1c 100%);
+    box-shadow:0 0 1.5rem hsl(34 100% 58% / .55), 0 0 3.5rem hsl(28 100% 54% / .22);
+    transform:translate(-50%, -50%);
+  }
+  .solar-system-sun::before {
+    position:absolute;
+    inset:0;
+    content:"";
+    border-radius:inherit;
+    background:
+      radial-gradient(circle at 62% 61%, hsl(17 83% 38% / .48) 0 7%, transparent 10%),
+      radial-gradient(ellipse at 36% 66%, hsl(43 100% 78% / .52) 0 5%, transparent 13%),
+      radial-gradient(circle at 44% 34%, hsl(40 100% 83% / .68) 0 4%, transparent 11%),
+      radial-gradient(circle at 32% 30%, hsl(0 0% 100% / .58), transparent 44%);
+    box-shadow:
+      inset -7px -5px 10px hsl(13 87% 24% / .48),
+      inset 3px 2px 6px hsl(0 0% 100% / .55);
+  }
   .hero-typing-cursor {
     box-shadow: 0 0 8px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.45);
   }
@@ -248,11 +481,11 @@
   .stagger-4 { animation-delay: 0.4s; }
 
   .project-preview {
-    position:relative; height:180px; overflow:hidden;
+    position:relative; flex:1 1 auto; min-height:240px; height:240px; overflow:hidden;
     border-bottom:1px solid hsl(var(--border));
     background:linear-gradient(135deg,hsl(130 100% 50%/.08),transparent 55%),hsl(220 16% 6%);
   }
-  .project-preview-full { height:180px; }
+  .project-preview-full { height:240px; }
   .project-preview-grid {
     position:absolute; inset:0;
     background-image:linear-gradient(hsl(130 100% 50%/.07) 1px,transparent 1px),linear-gradient(90deg,hsl(130 100% 50%/.07) 1px,transparent 1px);
@@ -285,6 +518,53 @@
   .project-preview-lines i:nth-child(2) { width:68%; }
   .project-preview-lines i:nth-child(3) { width:84%; }
 
+  .work-scroll-stage {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .work-scroll-stage::-webkit-scrollbar { display:none; }
+  .work-horizontal-track {
+    display:flex;
+    position:relative;
+    width:max-content;
+    gap:1rem;
+    padding:0 1rem 1rem;
+  }
+  .work-project-slide {
+    flex:0 0 min(88vw, 32rem);
+    scroll-snap-align:center;
+  }
+  .work-project-slide .group {
+    opacity:var(--project-card-opacity, 1);
+    scale:var(--project-card-scale, 1);
+    transition:opacity 260ms ease-out, scale 260ms ease-out;
+  }
+
+  @media (min-width: 768px) {
+    .work-scroll-stage {
+      position:sticky;
+      top:4rem;
+      height:calc(100vh - 4rem);
+      overflow:hidden;
+    }
+    .work-horizontal-track {
+      height:100%;
+      align-items:center;
+      gap:clamp(1.5rem, 4vw, 3rem);
+      padding:2rem max(2rem, calc((100% - min(70vw, 60rem)) / 2));
+    }
+    .work-project-slide {
+      flex-basis:min(70vw, 60rem);
+      height:min(70vh, 38rem);
+      scroll-snap-align:none;
+    }
+    .work-project-slide .project-preview {
+      min-height:0;
+      height:auto;
+    }
+  }
+
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -299,6 +579,12 @@
 
   .hero-typing-cursor {
     animation: blink 1s step-end infinite !important;
+  }
+
+  .solar-planet {
+    animation-name: solar-planet-orbit !important;
+    animation-duration: var(--orbit-duration) !important;
+    animation-iteration-count: infinite !important;
   }
 }
 
