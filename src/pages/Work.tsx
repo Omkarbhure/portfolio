@@ -76,7 +76,7 @@ export function WorkSection() {
           </div>
 
           {/* Projects Grid */}
-          <div className="grid gap-4 sm:gap-6 lg:gap-8">
+          <div className="grid gap-4 md:grid-cols-2 md:gap-5 lg:gap-6">
             {projects.map((project, index) => (
               <div 
                 key={project.name}
