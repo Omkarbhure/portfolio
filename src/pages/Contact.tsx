@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Github, Linkedin, Mail, Send } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Seo } from "@/components/Seo";
 
 const socialLinks = [
   { href: "https://github.com/Omkarbhure", icon: Github, label: "GitHub", handle: "@Omkarbhure" },
@@ -14,29 +15,30 @@ const socialLinks = [
   { href: "mailto:omkarbhure18@gmail.com", icon: Mail, label: "Email", handle: "omkarbhure18@gmail.com" },
 ];
 
-export default function Contact() {
+export function ContactSection() {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setIsSubmitting(true);
-    
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1000));
-    
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("name")}`);
+    const body = encodeURIComponent(
+      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
+    );
+    await new Promise((resolve) => setTimeout(resolve, 250));
     toast({
-      title: "Message sent",
-      description: "Thanks for reaching out. I'll get back to you soon.",
+      title: "Opening your email app",
+      description: "Review and send the prepared message.",
     });
-    
     setIsSubmitting(false);
-    (e.target as HTMLFormElement).reset();
+    window.location.href = `mailto:omkarbhure18@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
-    <Layout>
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section id="contact" className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 sm:px-6">
           {/* Page Header */}
           <div className="max-w-2xl mb-12">
@@ -106,6 +108,9 @@ export default function Contact() {
                     </>
                   )}
                 </Button>
+                <p className="font-mono text-xs text-muted-foreground">
+                  Typical response time: within 1–2 business days.
+                </p>
               </form>
             </div>
 
@@ -150,6 +155,18 @@ export default function Contact() {
           </div>
         </div>
       </section>
+  );
+}
+
+export default function Contact() {
+  return (
+    <Layout>
+      <Seo
+        title="Contact"
+        description="Contact Omkar Bhure for full-stack development, AI engineering, and software opportunities."
+        path="/contact"
+      />
+      <ContactSection />
     </Layout>
   );
 }

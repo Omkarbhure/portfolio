@@ -3,7 +3,7 @@ import { Github, Linkedin, Mail } from "lucide-react";
 const socialLinks = [
   { href: "https://github.com/Omkarbhure", icon: Github, label: "GitHub" },
   { href: "https://www.linkedin.com/in/omkar-bhure-022045363", icon: Linkedin, label: "LinkedIn" },
-  { href: "mailto:hello@developer.dev", icon: Mail, label: "Email" },
+  { href: "mailto:omkarbhure18@gmail.com", icon: Mail, label: "Email" },
 ];
 
 export function Footer() {

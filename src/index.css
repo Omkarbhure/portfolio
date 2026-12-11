@@ -92,6 +92,11 @@
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   * {
     @apply border-border;
   }
@@ -129,6 +134,51 @@
 }
 
 @layer utilities {
+  @keyframes hero-accent-shift {
+    from { background-position: 0% 50%; }
+    to { background-position: 200% 50%; }
+  }
+
+  @keyframes hero-cue-bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, 5px); }
+  }
+
+  .hero-glow {
+    position: absolute;
+    z-index: 0;
+    width: clamp(16rem, 40vw, 30rem);
+    aspect-ratio: 1;
+    border-radius: 9999px;
+    background: radial-gradient(circle, hsl(var(--primary) / 0.24) 0%, hsl(var(--primary) / 0.11) 34%, transparent 70%);
+    filter: blur(18px);
+    pointer-events: none;
+    left: var(--hero-pointer-x, 50%);
+    top: var(--hero-pointer-y, 45%);
+    transform: translate(-50%, -50%);
+    transition: left 80ms ease-out, top 80ms ease-out;
+  }
+
+  .hero-glow-main {
+    opacity: 0.9;
+  }
+
+  .hero-accent-line {
+    width: 7rem;
+    height: 2px;
+    background: linear-gradient(90deg, hsl(var(--primary)), hsl(var(--primary) / 0.08), hsl(var(--primary)));
+    background-size: 200% 100%;
+    animation: hero-accent-shift 4s linear infinite;
+  }
+
+  .hero-scroll-cue {
+    animation: hero-cue-bob 2s ease-in-out infinite;
+  }
+
+  .hero-typing-cursor {
+    box-shadow: 0 0 8px hsl(var(--primary) / 0.8), 0 0 20px hsl(var(--primary) / 0.45);
+  }
+
   /* Blinking cursor animation */
   @keyframes blink {
     0%, 50% { opacity: 1; }
@@ -196,4 +246,79 @@
   .stagger-2 { animation-delay: 0.2s; }
   .stagger-3 { animation-delay: 0.3s; }
   .stagger-4 { animation-delay: 0.4s; }
+
+  .project-preview {
+    position:relative; height:180px; overflow:hidden;
+    border-bottom:1px solid hsl(var(--border));
+    background:linear-gradient(135deg,hsl(130 100% 50%/.08),transparent 55%),hsl(220 16% 6%);
+  }
+  .project-preview-full { height:auto; }
+  .project-preview-grid {
+    position:absolute; inset:0;
+    background-image:linear-gradient(hsl(130 100% 50%/.07) 1px,transparent 1px),linear-gradient(90deg,hsl(130 100% 50%/.07) 1px,transparent 1px);
+    background-size:24px 24px;
+  }
+  .project-preview-window {
+    position:absolute; left:8%; right:8%; top:16%; bottom:-12%;
+    border:1px solid hsl(var(--border)); border-radius:7px 7px 0 0;
+    background:hsl(220 14% 9%); box-shadow:0 18px 35px hsl(0 0% 0%/.45);
+    transform:perspective(700px) rotateX(3deg); transition:transform .35s ease;
+  }
+  .group:hover .project-preview-window { transform:perspective(700px) rotateX(0) translateY(-4px); }
+  .project-preview-bar {
+    height:32px; display:flex; align-items:center; gap:5px; padding:0 9px;
+    border-bottom:1px solid hsl(var(--border)); font-family:"JetBrains Mono",monospace;
+    color:hsl(var(--muted-foreground)); font-size:8px;
+  }
+  .project-preview-bar i { width:6px; height:6px; border-radius:50%; background:hsl(0 0% 36%); }
+  .project-preview-bar i:first-child { background:hsl(130 100% 50%); }
+  .project-preview-bar span { margin-left:auto; }
+  .project-preview-body {
+    display:grid; grid-template-columns:1fr 1.2fr; gap:12px; height:calc(100% - 32px); padding:16px;
+  }
+  .project-preview-body > div:first-child { display:flex; flex-direction:column; justify-content:center; }
+  .project-preview-index { color:hsl(var(--primary)); font-family:"JetBrains Mono",monospace; font-size:10px; }
+  .project-preview-body strong { margin-top:7px; color:hsl(var(--foreground)); font-size:11px; line-height:1.35; }
+  .project-preview-lines { display:flex; flex-direction:column; justify-content:center; gap:8px; }
+  .project-preview-lines i { height:7px; border-radius:99px; background:hsl(0 0% 22%); }
+  .project-preview-lines i:nth-child(1) { width:92%; background:hsl(130 100% 50%/.3); }
+  .project-preview-lines i:nth-child(2) { width:68%; }
+  .project-preview-lines i:nth-child(3) { width:84%; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+
+  .hero-typing-cursor {
+    animation: blink 1s step-end infinite !important;
+  }
+}
+
+@media print {
+  header,
+  footer,
+  nav {
+    display: none !important;
+  }
+
+  main {
+    padding-top: 0 !important;
+  }
+
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
 }

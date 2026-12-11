@@ -1,35 +1,17 @@
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
-
-const skills = [
-  "Systems Architecture",
-  "Frontend Engineering",
-  "API Design",
-  "Performance Optimization",
-  "Technical Leadership",
-  "Product Development",
-];
+import { Seo } from "@/components/Seo";
 
 const stack = [
-  "React",
-  "Node.js",
-  "SQL",
-  "Springboot",
-  "Java",
-  "ML",
-  "Python",
-  "MongoDB",
-  "Git",
-  "GitHub",
-  "Express.js",
-  "Node",
+  "React", "Next.js", "TypeScript", "Node.js", "Express",
+  "Java", "Spring Boot", "Python", "PostgreSQL", "MongoDB",
+  "Docker", "Git", "GitHub", "RAG / LLM",
 ];
 
-export default function About() {
+export function AboutSection() {
   return (
-    <Layout>
-      <section className="py-12 sm:py-16 lg:py-20">
+      <section id="about" className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 sm:px-6">
           {/* Page Header */}
           <div className="max-w-3xl mb-12 opacity-0 animate-fade-in-up">
@@ -38,17 +20,21 @@ export default function About() {
             </h1>
           </div>
 
-          <div className="grid gap-8 sm:gap-10 lg:grid-cols-3 lg:gap-16">
+          <div className="grid gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_280px] lg:gap-16">
             {/* Main Content */}
-            <div className="lg:col-span-2 space-y-6">
-              {/* Developer Photo */}
-              <div className="mb-8 opacity-0 animate-fade-in-up stagger-1">
-                <div className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-40 md:h-40 overflow-hidden rounded-full">
+            <div className="space-y-6">
+              <div className="mb-8 grid grid-cols-[112px_minmax(0,1fr)] items-center gap-5 opacity-0 animate-fade-in-up stagger-1 sm:grid-cols-[160px_minmax(0,1fr)] sm:gap-8">
+                <div className="group aspect-square overflow-hidden rounded-full bg-black transition-all duration-500 ease-out hover:-translate-y-1 hover:shadow-[0_0_28px_hsl(130_100%_50%/0.24)]">
                   <img
-                    src="/images/developer-portrait.jpeg"
-                    alt="Developer portrait"
-                    className="w-full h-full object-cover object-center"
+                    src="/images/omkar-bhure-portrait.jpeg"
+                    alt="Portrait of Omkar Bhure"
+                    className="h-full w-full scale-[1.35] object-contain transition-transform duration-500 ease-out group-hover:scale-[1.45]"
                   />
+                </div>
+                <div className="font-mono text-xs leading-7 text-muted-foreground">
+                  <p><span className="text-primary">ROLE</span> / Full-Stack Developer</p>
+                  <p><span className="text-primary">FOCUS</span> / AI Systems</p>
+                  <p><span className="text-primary">STATUS</span> / Open to work</p>
                 </div>
               </div>
 
@@ -109,14 +95,29 @@ export default function About() {
                 <h2 className="font-mono text-sm text-primary mb-4">
                   <span className="text-muted-foreground">/*</span> Experience <span className="text-muted-foreground">*/</span>
                 </h2>
-                <div className="space-y-3 text-xs sm:text-sm text-muted-foreground break-words">
-                  <p>Infosys Springboard virtual Internship 7.0</p>
+                <div className="space-y-4 border-l border-primary/30 pl-4 text-xs sm:text-sm text-muted-foreground break-words">
+                  <div>
+                    <p className="font-mono text-primary">Infosys Springboard</p>
+                    <p>Virtual Internship 7.0</p>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </section>
+  );
+}
+
+export default function About() {
+  return (
+    <Layout>
+      <Seo
+        title="About"
+        description="About Omkar Bhure, a full-stack developer focused on scalable systems and AI engineering."
+        path="/about"
+      />
+      <AboutSection />
     </Layout>
   );
 }

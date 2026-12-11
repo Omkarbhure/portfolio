@@ -10,17 +10,51 @@ interface ProjectCardProps {
   impact: string;
   slug: string;
   className?: string;
+  category?: string;
+  metric?: string;
+  previewImage?: string;
 }
 
-export function ProjectCard({ name, description, stack, impact, slug, className }: ProjectCardProps) {
+export function ProjectCard({ name, description, stack, impact, slug, category, metric, previewImage, className }: ProjectCardProps) {
   return (
     <Link to={`/work/${slug}`} className="block h-full">
       <article
         className={cn(
-          "group h-full w-full p-4 sm:p-5 lg:p-6 bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer",
+          "group h-full w-full overflow-hidden bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer",
           className
         )}
       >
+        <div className={cn("project-preview", previewImage && "project-preview-full")}>
+          {previewImage ? (
+            <img
+              src={previewImage}
+              alt={`${name} interface screenshot`}
+              className="block h-auto w-full object-contain"
+              loading="lazy"
+              decoding="async"
+            />
+          ) : (
+            <>
+              <div className="project-preview-grid" />
+              <div className="project-preview-window">
+                <div className="project-preview-bar">
+                  <i /><i /><i />
+                  <span>{category || "PRODUCT"}</span>
+                </div>
+                <div className="project-preview-body">
+                  <div>
+                    <span className="project-preview-index">{slug.slice(0, 2).toUpperCase()}</span>
+                    <strong>{metric || "Production system"}</strong>
+                  </div>
+                  <div className="project-preview-lines">
+                    <i /><i /><i />
+                  </div>
+                </div>
+              </div>
+            </>
+          )}
+        </div>
+        <div className="p-4 sm:p-5 lg:p-6">
         {/* Project Name */}
         <div className="flex items-start justify-between gap-3 mb-2">
           <h3 className="font-mono text-base sm:text-lg font-medium text-foreground group-hover:text-primary transition-colors break-words">
@@ -46,6 +80,7 @@ export function ProjectCard({ name, description, stack, impact, slug, className 
           <span className="font-mono text-xs text-primary break-words leading-normal">
             <span className="text-muted-foreground">{"//"}</span> {impact}
           </span>
+        </div>
         </div>
       </article>
     </Link>

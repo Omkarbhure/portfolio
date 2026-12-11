@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import { Menu, X } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { Menu } from "lucide-react";
 import { cn } from "@/lib/utils";
 import {
   Sheet,
@@ -11,10 +11,11 @@ import {
 import { Button } from "@/components/ui/button";
 
 const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/work", label: "Work" },
-  { href: "/about", label: "About" },
-  { href: "/contact", label: "Contact" },
+  { href: "/#home", hash: "#home", label: "Home" },
+  { href: "/#about", hash: "#about", label: "About" },
+  { href: "/#work", hash: "#work", label: "Work" },
+  { href: "/#resume", hash: "#resume", label: "Resume" },
+  { href: "/#contact", hash: "#contact", label: "Contact" },
 ];
 
 export function Header() {
@@ -25,28 +26,29 @@ export function Header() {
     <header className="fixed top-0 left-0 right-0 z-50 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="container flex h-16 items-center justify-between px-4 sm:px-6">
         {/* Logo */}
-        <Link 
-          to="/" 
+        <a
+          href="/#home"
           className="flex min-w-0 items-center gap-2 text-primary hover:opacity-80 transition-opacity"
         >
           <span className="font-mono text-xs sm:text-sm font-medium">&lt;/&gt; OmkarBhure</span>
-        </Link>
+        </a>
 
         {/* Desktop Navigation */}
         <nav className="hidden md:flex items-center gap-8">
           {navItems.map((item) => (
-            <Link
+            <a
               key={item.href}
-              to={item.href}
+              href={item.href}
               className={cn(
                 "font-mono text-sm transition-colors hover:text-primary link-underline",
-                location.pathname === item.href
+                location.pathname === "/" &&
+                  (location.hash === item.hash || (!location.hash && item.hash === "#home"))
                   ? "text-primary"
                   : "text-muted-foreground"
               )}
             >
               {item.label}
-            </Link>
+            </a>
           ))}
         </nav>
 
@@ -65,11 +67,12 @@ export function Header() {
               </div>
               {navItems.map((item) => (
                 <SheetClose asChild key={item.href}>
-                  <Link
-                    to={item.href}
+                  <a
+                    href={item.href}
                     className={cn(
                       "font-mono text-lg transition-colors hover:text-primary py-2",
-                      location.pathname === item.href
+                      location.pathname === "/" &&
+                        (location.hash === item.hash || (!location.hash && item.hash === "#home"))
                         ? "text-primary"
                         : "text-muted-foreground"
                     )}
@@ -77,7 +80,7 @@ export function Header() {
                   >
                     <span className="text-primary mr-2">→</span>
                     {item.label}
-                  </Link>
+                  </a>
                 </SheetClose>
               ))}
             </div>

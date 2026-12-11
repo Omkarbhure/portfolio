@@ -4,8 +4,14 @@ import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
 import { ArrowLeft, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Seo } from "@/components/Seo";
 
-const projectsData: Record<string, {
+type ArchitectureStep = {
+  label: string;
+  detail: string;
+};
+
+type ProjectCaseStudy = {
   name: string;
   description: string;
   fullDescription: string;
@@ -13,9 +19,55 @@ const projectsData: Record<string, {
   impact: string;
   challenges: string[];
   features: string[];
-  githubUrl: string;
+  architecture: ArchitectureStep[];
+  technicalDecisions: string[];
+  nextSteps: string[];
+  githubUrl?: string;
   liveDemoUrl?: string;
-}> = {
+};
+
+const projectsData: Record<string, ProjectCaseStudy> = {
+  "handwritten-character-symbol-recognition-ensemble-ml-workspace": {
+    name: "Handwritten Character & Symbol Recognition — Ensemble ML Workspace",
+    description: "A real-time interactive machine-learning application that recognizes 48 isolated handwritten classes, including digits, combined-case letters, and mathematical symbols.",
+    fullDescription: "A real-time interactive machine-learning web application that recognizes 48 isolated handwritten classes—digits, combined-case letters, and mathematical symbols—through classical ensemble learning. It normalizes raw canvas drawings and uploads into a centered 28×28 feature space, guards against invalid or ambiguous inputs, and powers a Streamlit dashboard with live weight tuning, visual model inspection, and feedback-driven retraining.",
+    stack: ["Python", "Scikit-learn", "Streamlit", "SciPy", "NumPy", "Pillow", "Pandas", "HTML5 Canvas", "pytest"],
+    impact: "85.52% accuracy and 86.88% F1 across 48 classes (McNemar p = 0.0474 vs. best single model), 92% model compression (418.8 MB → 33.55 MB), sub-10 ms CPU inference, 88 automated pytest tests",
+    challenges: [
+      "Distinguishing visually similar twin characters (1 vs. I/l, P vs. 9, B vs. 8, D vs. 0, / vs. 1) without losing genuine model consensus",
+      "Normalizing unconstrained browser canvas drawings with RGBA transparency, varying polarity, anti-aliasing haze, and off-center strokes into a uniform 28×28 distribution",
+      "Filtering out non-character inputs—blank canvases, solid blocks, and multi-character strings—before they force false predictions from a closed-set classifier",
+      "Eliminating Random Forest multi-thread contention and Streamlit module-reload overhead to keep single-sample CPU inference under 10 ms and within cloud memory limits",
+      "Preventing feedback-driven model degradation when incorporating noisy user corrections back into the training pipeline",
+    ],
+    features: [
+      "Weighted Soft Voting Ensemble (1:3:5) combining Logistic Regression, Random Forest (120 trees), and a 384×192 MLP across 33,600 balanced samples",
+      "Interactive HTML5 PointerEvents canvas supporting mouse, touch, and stylus drawing, stroke-level Undo/Redo, Eraser, brush presets, and debounced auto-prediction",
+      "Live 28×28 normalized tensor preview, individual estimator vote cards, top-3 confidence bars, and a real-time weight/voting-mode sandbox",
+      "Multi-stage validation and disambiguation using Connected Component Analysis, OOD confidence gating (<16%), and topological homoglyph rules",
+      "Benchmark analytics comparing per-model accuracy, weighted precision/F1, category scores (Symbols 94.64%, Digits 89.00%, Letters 79.97%), and top confused pairs",
+      "Active-learning feedback loop logging user corrections for 4.0× sample-weighted retraining with validation-gated rollback protection",
+    ],
+    architecture: [
+      { label: "Frontend & canvas", detail: "Streamlit · custom HTML5 PointerEvents canvas · CSS/HTML templates" },
+      { label: "Preprocessing & guards", detail: "Pillow · SciPy connected-component analysis · centered 28×28 normalization" },
+      { label: "Ensemble inference", detail: "Scikit-learn · LR + RF (120 trees) + MLP (384×192) · 1:3:5 voting" },
+      { label: "Analytics & retraining", detail: "Joblib model · metric evaluation · feedback CSV · rollback gate" },
+    ],
+    technicalDecisions: [
+      "Combine linear, tree-based, and neural estimators with default 1:3:5 soft voting to use their complementary decision boundaries.",
+      "Set n_jobs=1 on loaded tree estimators and cache the model with Streamlit's cache_resource to avoid worker-process and memory overhead.",
+      "Apply parameter-free structural validation first, and use homoglyph disambiguation only when consensus or a probability margin below 12% indicates ambiguity.",
+      "Evaluate candidate retrained models against a held-out validation split before promotion so feedback cannot silently degrade the deployed model.",
+    ],
+    nextSteps: [
+      "Integrate the 324-dimensional HOG features from the offline benchmark into the production ensemble pipeline.",
+      "Add character-level deduplication and writer-independent cross-validation splits to address dataset overlap and test affine-perturbation robustness.",
+      "Extend single-character connected-component rejection toward multi-character segmentation for handwritten mathematical expressions.",
+    ],
+    githubUrl: "https://github.com/Omkarbhure/ensemble-learning",
+    liveDemoUrl: "https://ensemble-learning-omkarbhure.streamlit.app/",
+  },
   "repopilot-github-coderag-developer-intelligence-platform": {
     name: "RepoPilot — GitHub CodeRAG: Developer Intelligence Platform",
     description: "A full-stack Retrieval-Augmented Generation platform that ingests public GitHub repositories and turns them into a searchable, conversational code workspace. It performs AST-aware chunking and hybrid vector/keyword indexing, then powers a split-view Monaco editor where every answer is grounded in the repo and backed by line-level citations.",
@@ -36,6 +88,23 @@ const projectsData: Record<string, {
       "Automated architecture overview generation, cached per commit SHA",
       "Stack trace and bug investigation for Java, Python, JS/TS, and Go, with root-cause analysis and suggested fixes",
       "Smart ingestion pipeline with thread-pooled background workers and low-value code detection to save embedding budget"
+    ],
+    architecture: [
+      { label: "Workspace", detail: "Next.js 14 · React 18 · Monaco editor" },
+      { label: "API & ingestion", detail: "Spring Boot 3.3 · Java 17 · asynchronous indexing" },
+      { label: "Hybrid search", detail: "PostgreSQL 16 full-text · Qdrant vectors" },
+      { label: "RAG responses", detail: "Gemini embeddings · cited repository answers" },
+    ],
+    technicalDecisions: [
+      "Fuse normalized vector and keyword scores at 0.7 / 0.3 to combine semantic and exact-term retrieval.",
+      "Use AST-aware chunks and line ranges so retrieved context maps back to source locations.",
+      "Run indexing asynchronously and report stages so repository processing does not block the workspace.",
+      "Cap and filter repository inputs before indexing, and protect authenticated endpoints with CSRF checks and quotas.",
+    ],
+    nextSteps: [
+      "Evaluate retrieval quality against a labeled set of repository questions before tuning fusion weights.",
+      "Track indexing duration, failure rates, and embedding usage across repository sizes.",
+      "Add end-to-end tests for citations from retrieval through the editor's highlighted source lines.",
     ],
     githubUrl: "https://github.com/Omkarbhure/Github-CodeRag"
   },
@@ -58,6 +127,23 @@ const projectsData: Record<string, {
       "Dynamic PDF ticket generation with scannable QR verification codes",
       "Background cron scheduler for automated 7-day showtime generation",
       "Administrative dashboard for movies, revenue tracking, bookings, and ticket verification"
+    ],
+    architecture: [
+      { label: "Booking UI", detail: "Next.js 16 · React 19 · TypeScript" },
+      { label: "Application API", detail: "Node.js · Express · JWT sessions" },
+      { label: "Booking data", detail: "MongoDB · atomic seat locks · wallet operations" },
+      { label: "Jobs & services", detail: "Node-Cron · OTP channels · Cloudinary" },
+    ],
+    technicalDecisions: [
+      "Reserve seats with atomic, temporary 10-minute locks to prevent concurrent bookings for the same seat.",
+      "Use MongoDB atomic updates and compare-and-swap checks to keep wallet debits and cancellation refunds idempotent.",
+      "Generate a rolling seven-day showtime window with a scheduled job instead of requiring manual show setup.",
+      "Support email and SMS OTP verification, with fallback handling when an SMS provider is unavailable.",
+    ],
+    nextSteps: [
+      "Replace mock wallet payments with a payment-provider integration and verified webhook handling.",
+      "Add concurrent booking tests that measure the behavior of competing seat-lock requests.",
+      "Add monitoring and alerting for scheduled showtime generation and OTP delivery failures.",
     ],
     githubUrl: "https://github.com/Omkarbhure/Cinebook",
     liveDemoUrl: "https://cinebook-sigma.vercel.app/"
@@ -84,6 +170,23 @@ const projectsData: Record<string, {
       "File upload handling with Multer, validation, and configurable 50MB file-size limits",
       "REST API architecture for streaming chat, PDF extraction, authentication, and authenticated user information",
     ],
+    architecture: [
+      { label: "Chat interface", detail: "Vanilla JavaScript · Web Speech API" },
+      { label: "Application API", detail: "Node.js · Express · JWT authentication" },
+      { label: "Input processing", detail: "Multer uploads · PDF-Parse extraction" },
+      { label: "Model responses", detail: "Gemini API · streamed multimodal chat" },
+    ],
+    technicalDecisions: [
+      "Stream model output to the interface so users can read responses as they are generated.",
+      "Extract PDF text on the server and combine it with user prompts for document-based questions.",
+      "Use the browser Web Speech API for voice-to-text without adding a separate speech service.",
+      "Hash passwords with bcrypt and protect authenticated endpoints with JWT sessions.",
+    ],
+    nextSteps: [
+      "Add integration tests for model-provider errors, interrupted streams, and invalid uploads.",
+      "Apply and monitor per-user rate limits and model usage quotas.",
+      "Define and test a clear retention policy for uploaded files and extracted document text.",
+    ],
     githubUrl: "https://github.com/Omkarbhure/SigmaGPT",
     liveDemoUrl: "https://sigmagpt.antideploy.com/",
   },
@@ -107,6 +210,23 @@ const projectsData: Record<string, {
       "Live weather integration (temperature, humidity, wind, forecast) via OpenWeather on destination pages",
       "Day-by-day itinerary timeline with type-specific activity categorization"
     ],
+    architecture: [
+      { label: "Traveler UI", detail: "Next.js 16 · React 19 · TypeScript" },
+      { label: "Application API", detail: "Spring Boot 4 · Java 17 · Spring Security" },
+      { label: "Trip data", detail: "PostgreSQL · trips · itineraries · expenses" },
+      { label: "Scheduled & live data", detail: "OpenWeather · reminders · budget alerts" },
+    ],
+    technicalDecisions: [
+      "Centralize Owner, Group Admin, and Member authorization checks across trips and related resources.",
+      "Trigger budget alerts at 80% and 100% thresholds during expense updates, while avoiding duplicate alerts.",
+      "Make scheduled reminders duplicate-safe so repeated scheduler runs do not re-notify users.",
+      "Aggregate cross-trip dashboard metrics in a focused query rather than assembling each statistic in the client.",
+    ],
+    nextSteps: [
+      "Evaluate server-push notifications to reduce reliance on polling as concurrent usage grows.",
+      "Add load tests for dashboard aggregation across larger trip and expense datasets.",
+      "Add observability for reminder scheduling and budget-alert delivery.",
+    ],
     githubUrl: "https://github.com/Omkarbhure/tripnest",
     liveDemoUrl: "https://tripnest-frontend-three.vercel.app"
   }
@@ -119,6 +239,11 @@ export default function ProjectDetail() {
   if (!project) {
     return (
       <Layout>
+        <Seo
+          title="Project Not Found"
+          description="The requested portfolio project could not be found."
+          path={`/work/${slug}`}
+        />
         <section className="py-20">
           <div className="container">
             <div className="text-center">
@@ -139,6 +264,11 @@ export default function ProjectDetail() {
 
   return (
     <Layout>
+      <Seo
+        title={project.name}
+        description={project.description}
+        path={`/work/${slug}`}
+      />
       <section className="py-12 sm:py-16 lg:py-20">
         <div className="container max-w-4xl px-4 sm:px-6">
           {/* Back Link */}
@@ -206,42 +336,79 @@ export default function ProjectDetail() {
             </ul>
           </div>
 
+          <div className="opacity-0 animate-fade-in-up stagger-3">
+            <CodeDivider label="Architecture" />
+          </div>
+
+          <div className="mb-8 grid gap-3 sm:grid-cols-4 sm:gap-4 opacity-0 animate-fade-in-up stagger-4">
+            {project.architecture.map((step, index) => (
+              <div key={step.label} className="relative rounded-lg border border-border bg-card p-4">
+                <p className="mb-3 font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</p>
+                <h3 className="text-sm font-semibold">{step.label}</h3>
+                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.detail}</p>
+              </div>
+            ))}
+          </div>
+
+          <div className="mb-8 grid gap-6 lg:grid-cols-2">
+            <div>
+              <h2 className="mb-3 font-mono text-sm text-primary">Technical Decisions</h2>
+              <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {project.technicalDecisions.map((decision) => (
+                  <li key={decision} className="flex items-start gap-2">
+                    <span className="text-primary">•</span>
+                    <span>{decision}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h2 className="mb-3 font-mono text-sm text-primary">Potential Next Steps</h2>
+              <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+                {project.nextSteps.map((step) => (
+                  <li key={step} className="flex items-start gap-2">
+                    <span className="text-primary">→</span>
+                    <span>{step}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
           {/* Action Buttons */}
           <div className="flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 pt-8 border-t border-border opacity-0 animate-fade-in-up stagger-4">
-            <Button
-              variant="outline"
-              className="w-full xs:w-auto font-mono min-h-[44px]"
-              asChild
-            >
-              <a
-                href={project.githubUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <Github className="mr-2 h-4 w-4" />
-                View Code
-              </a>
-            </Button>
-            {project.liveDemoUrl ? (
+            {project.githubUrl && (
               <Button
                 variant="outline"
                 className="w-full xs:w-auto font-mono min-h-[44px]"
                 asChild
               >
                 <a
-                  href={project.liveDemoUrl}
+                  href={project.githubUrl}
                   target="_blank"
                   rel="noreferrer"
                 >
+                  <Github className="mr-2 h-4 w-4" />
+                  View Code
+                </a>
+              </Button>
+            )}
+            {project.liveDemoUrl && (
+              <Button
+                variant="outline"
+                className="w-full xs:w-auto font-mono min-h-[44px]"
+                asChild
+              >
+                <a href={project.liveDemoUrl} target="_blank" rel="noreferrer">
                   <ExternalLink className="mr-2 h-4 w-4" />
                   Live Demo
                 </a>
               </Button>
-            ) : (
-              <Button variant="outline" className="w-full xs:w-auto font-mono min-h-[44px]" disabled>
-                <ExternalLink className="mr-2 h-4 w-4" />
-                Live Demo
-              </Button>
+            )}
+            {!project.githubUrl && !project.liveDemoUrl && (
+              <p className="text-sm text-muted-foreground">
+                Source code and live demo links have not been added yet.
+              </p>
             )}
           </div>
         </div>
