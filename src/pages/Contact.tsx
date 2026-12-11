@@ -17,24 +17,67 @@ const socialLinks = [
 
 export function ContactSection() {
   const { toast } = useToast();
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [emailDraftUrl, setEmailDraftUrl] = useState<string | null>(null);
 
-  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setIsSubmitting(true);
     const form = e.currentTarget;
+    if (!form.reportValidity()) return;
+
     const data = new FormData(form);
-    const subject = encodeURIComponent(`Portfolio enquiry from ${data.get("name")}`);
-    const body = encodeURIComponent(
-      `Name: ${data.get("name")}\nEmail: ${data.get("email")}\n\n${data.get("message")}`
-    );
-    await new Promise((resolve) => setTimeout(resolve, 250));
+    const name = data.get("name");
+    const email = data.get("email");
+    const message = data.get("message");
+
+    if (
+      typeof name !== "string" ||
+      !name.trim() ||
+      typeof email !== "string" ||
+      !email.trim() ||
+      typeof message !== "string" ||
+      !message.trim()
+    ) {
+      toast({
+        title: "Please check your message",
+        description: "Enter your name, a valid email address, and a message.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    let mailtoUrl: string;
+    try {
+      const subject = encodeURIComponent(`Portfolio enquiry from ${name.trim()}`);
+      const body = encodeURIComponent(
+        `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`
+      );
+      mailtoUrl = `mailto:omkarbhure18@gmail.com?subject=${subject}&body=${body}`;
+    } catch (error) {
+      console.error("Failed to prepare the contact email", error);
+      toast({
+        title: "Couldn't prepare your message",
+        description: "Please email omkarbhure18@gmail.com directly.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setEmailDraftUrl(mailtoUrl);
     toast({
-      title: "Opening your email app",
-      description: "Review and send the prepared message.",
+      title: "Email draft ready",
+      description: "Review and send it in your email app. A fallback is available below if it doesn't open.",
     });
-    setIsSubmitting(false);
-    window.location.href = `mailto:omkarbhure18@gmail.com?subject=${subject}&body=${body}`;
+
+    try {
+      window.location.assign(mailtoUrl);
+    } catch (error) {
+      console.error("Failed to open the email app", error);
+      toast({
+        title: "Couldn't open your email app",
+        description: "Use the prepared draft below or email omkarbhure18@gmail.com directly.",
+        variant: "destructive",
+      });
+    }
   };
 
   return (
@@ -56,7 +99,11 @@ export function ContactSection() {
             <div>
               <CodeDivider label="Send a Message" />
               
-              <form onSubmit={handleSubmit} className="space-y-6">
+              <form
+                onSubmit={handleSubmit}
+                onChange={() => setEmailDraftUrl(null)}
+                className="space-y-6"
+              >
                 <div className="space-y-2">
                   <Label htmlFor="name" className="font-mono text-sm">
                     <span className="text-primary">//</span> Name
@@ -98,16 +145,25 @@ export function ContactSection() {
                   />
                 </div>
 
-                <Button type="submit" disabled={isSubmitting} className="font-mono min-h-[44px] w-full sm:w-auto">
-                  {isSubmitting ? (
-                    "Sending..."
-                  ) : (
-                    <>
-                      Send Message
-                      <Send className="ml-2 h-4 w-4" />
-                    </>
-                  )}
+                <Button type="submit" className="font-mono min-h-[44px] w-full sm:w-auto">
+                  Send Message
+                  <Send className="ml-2 h-4 w-4" />
                 </Button>
+                {emailDraftUrl && (
+                  <div role="status" className="space-y-2 text-sm text-muted-foreground">
+                    <p>
+                      If your email app didn't open,{" "}
+                      <a className="text-primary underline" href={emailDraftUrl}>
+                        open the prepared draft
+                      </a>{" "}
+                      or email{" "}
+                      <a className="text-primary underline" href="mailto:omkarbhure18@gmail.com">
+                        omkarbhure18@gmail.com
+                      </a>{" "}
+                      directly.
+                    </p>
+                  </div>
+                )}
                 <p className="font-mono text-xs text-muted-foreground">
                   Typical response time: within 1–2 business days.
                 </p>

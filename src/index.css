@@ -11,56 +11,50 @@
 
 @layer base {
   :root {
-    /* Dark theme as default - deep black/graphite */
-    --background: 0 0% 4%;
-    --foreground: 0 0% 98%;
+    color-scheme: light;
+    --background: 0 0% 98%;
+    --foreground: 0 0% 8%;
 
-    /* Card backgrounds - slightly lighter graphite */
-    --card: 0 0% 7%;
-    --card-foreground: 0 0% 98%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 8%;
 
-    --popover: 0 0% 7%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 8%;
 
-    /* Primary - Neon Green accent */
-    --primary: 130 100% 50%;
-    --primary-foreground: 0 0% 4%;
+    --primary: 130 72% 30%;
+    --primary-foreground: 0 0% 100%;
 
-    /* Secondary - Dark graphite */
-    --secondary: 0 0% 12%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 0 0% 93%;
+    --secondary-foreground: 0 0% 12%;
 
-    /* Muted - Subtle gray */
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 60%;
+    --muted: 0 0% 94%;
+    --muted-foreground: 0 0% 38%;
 
-    /* Accent - Same as primary for consistency */
-    --accent: 130 100% 50%;
-    --accent-foreground: 0 0% 4%;
+    --accent: 130 72% 30%;
+    --accent-foreground: 0 0% 100%;
 
-    --destructive: 0 84% 60%;
+    --destructive: 0 72% 45%;
     --destructive-foreground: 0 0% 98%;
 
-    /* Borders - Subtle dark lines */
-    --border: 0 0% 18%;
-    --input: 0 0% 18%;
-    --ring: 130 100% 50%;
+    --grid-line: 0 0% 55% / 0.2;
+    --border: 0 0% 85%;
+    --input: 0 0% 82%;
+    --ring: 130 72% 30%;
 
     --radius: 0.375rem;
 
-    /* Sidebar */
-    --sidebar-background: 0 0% 5%;
-    --sidebar-foreground: 0 0% 98%;
-    --sidebar-primary: 130 100% 50%;
-    --sidebar-primary-foreground: 0 0% 4%;
-    --sidebar-accent: 0 0% 12%;
-    --sidebar-accent-foreground: 0 0% 98%;
-    --sidebar-border: 0 0% 18%;
-    --sidebar-ring: 130 100% 50%;
+    --sidebar-background: 0 0% 96%;
+    --sidebar-foreground: 0 0% 8%;
+    --sidebar-primary: 130 72% 30%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 0 0% 92%;
+    --sidebar-accent-foreground: 0 0% 12%;
+    --sidebar-border: 0 0% 85%;
+    --sidebar-ring: 130 72% 30%;
   }
 
   .dark {
-    /* Same as root - dark theme is the default */
+    color-scheme: dark;
     --background: 0 0% 4%;
     --foreground: 0 0% 98%;
     --card: 0 0% 7%;
@@ -75,6 +69,7 @@
     --muted-foreground: 0 0% 60%;
     --accent: 130 100% 50%;
     --accent-foreground: 0 0% 4%;
+    --grid-line: 0 0% 18% / 0.45;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 0% 98%;
     --border: 0 0% 18%;
@@ -434,9 +429,9 @@
 
   /* Technical grid pattern background */
   .bg-grid {
-    background-image: 
-      linear-gradient(hsl(0 0% 18% / 0.45) 1px, transparent 1px),
-      linear-gradient(90deg, hsl(0 0% 18% / 0.45) 1px, transparent 1px);
+    background-image:
+      linear-gradient(hsl(var(--grid-line)) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line)) 1px, transparent 1px);
     background-size: 32px 32px;
   }
 

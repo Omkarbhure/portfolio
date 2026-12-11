@@ -27,22 +27,22 @@ export default function Styleguide() {
             <div className="space-y-2">
               <div className="h-20 rounded-lg bg-background border border-border" />
               <p className="font-mono text-xs text-muted-foreground">--background</p>
-              <p className="font-mono text-xs text-foreground">Deep Black</p>
+              <p className="font-mono text-xs text-foreground">Background</p>
             </div>
             <div className="space-y-2">
               <div className="h-20 rounded-lg bg-card border border-border" />
               <p className="font-mono text-xs text-muted-foreground">--card</p>
-              <p className="font-mono text-xs text-foreground">Graphite</p>
+              <p className="font-mono text-xs text-foreground">Surface</p>
             </div>
             <div className="space-y-2">
               <div className="h-20 rounded-lg bg-primary" />
               <p className="font-mono text-xs text-muted-foreground">--primary</p>
-              <p className="font-mono text-xs text-foreground">Neon Green</p>
+              <p className="font-mono text-xs text-foreground">Primary Accent</p>
             </div>
             <div className="space-y-2">
               <div className="h-20 rounded-lg bg-muted border border-border" />
               <p className="font-mono text-xs text-muted-foreground">--muted</p>
-              <p className="font-mono text-xs text-foreground">Subtle Gray</p>
+              <p className="font-mono text-xs text-foreground">Muted Surface</p>
             </div>
           </div>
 
