@@ -70,8 +70,8 @@ export default function Home() {
         </a>
       </section>
 
-      <AboutSection />
       <WorkSection />
+      <AboutSection />
       <ResumeSection />
       <ContactSection />
     </Layout>

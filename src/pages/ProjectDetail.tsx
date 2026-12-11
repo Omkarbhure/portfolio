@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
-import { ArrowLeft, ExternalLink, Github } from "lucide-react";
+import { ArrowLeft, ArrowRight, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Seo } from "@/components/Seo";
+import { cn } from "@/lib/utils";
 
 type ArchitectureStep = {
   label: string;
@@ -232,6 +234,76 @@ const projectsData: Record<string, ProjectCaseStudy> = {
   }
 };
 
+function ArchitectureDiagram({ steps }: { steps: ArchitectureStep[] }) {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
+  if (steps.length === 0) {
+    return (
+      <p className="mb-8 text-sm text-muted-foreground">
+        Architecture details are not available for this project yet.
+      </p>
+    );
+  }
+
+  const selectedStep = steps[selectedIndex];
+
+  return (
+    <div className="mb-8">
+      <p className="mb-3 text-sm text-muted-foreground">
+        Select a layer to explore its role and technologies.
+      </p>
+      <ol aria-label="Architecture layers" className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+        {steps.map((step, index) => {
+          const isSelected = selectedIndex === index;
+
+          return (
+            <li key={step.label} className="relative">
+              <button
+                type="button"
+                aria-pressed={isSelected}
+                aria-controls="architecture-details"
+                onClick={() => setSelectedIndex(index)}
+                className={cn(
+                  "w-full rounded-lg border p-4 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  isSelected
+                    ? "border-primary/60 bg-primary/10"
+                    : "border-border bg-card hover:border-primary/40"
+                )}
+              >
+                <span className="mb-3 block font-mono text-xs text-primary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <span className="block text-sm font-semibold text-foreground">
+                  {step.label}
+                </span>
+              </button>
+              {index < steps.length - 1 && (
+                <ArrowRight
+                  aria-hidden="true"
+                  className="absolute -right-6 top-1/2 hidden h-4 w-4 -translate-y-1/2 text-primary/60 lg:block"
+                />
+              )}
+            </li>
+          );
+        })}
+      </ol>
+      <div
+        id="architecture-details"
+        role="status"
+        aria-live="polite"
+        className="mt-4 rounded-lg border border-primary/20 bg-primary/5 p-4"
+      >
+        <p className="font-mono text-xs text-primary">
+          {String(selectedIndex + 1).padStart(2, "0")} / {selectedStep.label}
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+          {selectedStep.detail}
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams<{ slug: string }>();
   const project = slug ? projectsData[slug] : null;
@@ -340,14 +412,8 @@ export default function ProjectDetail() {
             <CodeDivider label="Architecture" />
           </div>
 
-          <div className="mb-8 grid gap-3 sm:grid-cols-4 sm:gap-4 opacity-0 animate-fade-in-up stagger-4">
-            {project.architecture.map((step, index) => (
-              <div key={step.label} className="relative rounded-lg border border-border bg-card p-4">
-                <p className="mb-3 font-mono text-xs text-primary">{String(index + 1).padStart(2, "0")}</p>
-                <h3 className="text-sm font-semibold">{step.label}</h3>
-                <p className="mt-2 text-xs leading-relaxed text-muted-foreground">{step.detail}</p>
-              </div>
-            ))}
+          <div className="opacity-0 animate-fade-in-up stagger-4">
+            <ArchitectureDiagram key={slug} steps={project.architecture} />
           </div>
 
           <div className="mb-8 grid gap-6 lg:grid-cols-2">
