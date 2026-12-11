@@ -1,6 +1,5 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { CodeLabel } from "@/components/ui/CodeLabel";
 import { TypingCursor } from "@/components/ui/TypingCursor";
 import { ArrowDown, Linkedin } from "lucide-react";
 import { Seo } from "@/components/Seo";
@@ -32,9 +31,6 @@ export default function Home() {
         <div className="hero-glow hero-glow-main" aria-hidden="true" />
         <div className="container relative z-10 grid items-center gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(250px,0.55fr)]">
           <div className="max-w-3xl opacity-0 animate-fade-in-up">
-            {/* Code-style label */}
-            <CodeLabel className="mb-4 sm:mb-6">Software Developer</CodeLabel>
-
             {/* Headline with typing cursor */}
             <h1 className="text-2xl xs:text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 sm:mb-6 leading-tight break-words">
               Hi, I'm Omkar.
