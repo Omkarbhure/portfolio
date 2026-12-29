@@ -541,22 +541,13 @@
   }
 
   @media (min-width: 768px) {
-    .work-scroll-stage {
-      position:sticky;
-      top:4rem;
-      height:calc(100vh - 4rem);
-      overflow:hidden;
-    }
     .work-horizontal-track {
-      height:100%;
-      align-items:center;
       gap:clamp(1.5rem, 4vw, 3rem);
       padding:2rem max(2rem, calc((100% - min(70vw, 60rem)) / 2));
     }
     .work-project-slide {
       flex-basis:min(70vw, 60rem);
       height:min(70vh, 38rem);
-      scroll-snap-align:none;
     }
     .work-project-slide .project-preview {
       min-height:0;
