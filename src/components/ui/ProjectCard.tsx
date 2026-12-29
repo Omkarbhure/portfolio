@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface ProjectCardProps {
@@ -12,10 +13,10 @@ interface ProjectCardProps {
 
 export function ProjectCard({ name, slug, category, metric, previewImage, className }: ProjectCardProps) {
   return (
-    <Link to={`/work/${slug}`} className="block h-full">
+    <Link to={`/work/${slug}`} className="project-card-link block h-full rounded-lg">
       <article
         className={cn(
-          "group flex h-full w-full flex-col overflow-hidden bg-card border border-border rounded-lg transition-all hover:border-primary/50 hover:bg-card/80 cursor-pointer",
+          "project-card group flex h-full w-full flex-col overflow-hidden bg-card border border-border rounded-lg cursor-pointer",
           className
         )}
       >
@@ -24,7 +25,7 @@ export function ProjectCard({ name, slug, category, metric, previewImage, classN
             <img
               src={previewImage}
               alt={`${name} interface screenshot`}
-              className="block h-full w-full object-contain"
+              className="project-preview-image block h-full w-full object-contain"
               loading="lazy"
               decoding="async"
             />
@@ -48,11 +49,21 @@ export function ProjectCard({ name, slug, category, metric, previewImage, classN
               </div>
             </>
           )}
+          {category && <span className="project-card-badge">{category}</span>}
+          <span className="project-card-arrow" aria-hidden="true">
+            <ArrowUpRight size={18} strokeWidth={1.8} />
+          </span>
         </div>
-        <div className="mt-auto p-4">
-          <h3 className="line-clamp-2 font-mono text-sm sm:text-base font-medium text-foreground group-hover:text-primary transition-colors break-words">
-            {name}
-          </h3>
+        <div className="project-card-content mt-auto">
+          <div className="min-w-0">
+            <h3 className="line-clamp-2 font-mono text-sm sm:text-base font-medium text-foreground group-hover:text-primary transition-colors break-words">
+              {name}
+            </h3>
+            {metric && <p className="project-card-metric">{metric}</p>}
+          </div>
+          <span className="project-card-arrow project-card-arrow-footer" aria-hidden="true">
+            <ArrowUpRight size={18} strokeWidth={1.8} />
+          </span>
         </div>
       </article>
     </Link>

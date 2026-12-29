@@ -10,9 +10,8 @@ import { useToast } from "@/hooks/use-toast";
 import { Seo } from "@/components/Seo";
 
 const socialLinks = [
-  { href: "https://github.com/Omkarbhure", icon: Github, label: "GitHub", handle: "@Omkarbhure" },
-  { href: "https://www.linkedin.com/in/omkar-bhure-022045363", icon: Linkedin, label: "LinkedIn", handle: "/in/omkar-bhure-022045363" },
-  { href: "mailto:omkarbhure18@gmail.com", icon: Mail, label: "Email", handle: "omkarbhure18@gmail.com" },
+  { href: "https://github.com/Omkarbhure", icon: Github, label: "GitHub", handle: "@Omkarbhure", target: "_blank" as const },
+  { href: "https://www.linkedin.com/in/omkar-bhure-022045363", icon: Linkedin, label: "LinkedIn", handle: "/in/omkar-bhure-022045363", target: "_self" as const },
 ];
 
 export function ContactSection() {
@@ -179,8 +178,8 @@ export function ContactSection() {
                   <a
                     key={link.label}
                     href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    target={link.target}
+                    rel={link.target ? "noopener noreferrer" : undefined}
                     className="flex min-h-[44px] items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
                   >
                     <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-secondary rounded-lg group-hover:bg-primary/10 transition-colors">
@@ -196,6 +195,17 @@ export function ContactSection() {
                     </div>
                   </a>
                 ))}
+                <div className="flex min-h-[44px] items-center gap-3 sm:gap-4 p-3 sm:p-4 bg-card border border-border rounded-lg">
+                  <div className="flex items-center justify-center w-10 h-10 sm:w-12 sm:h-12 bg-secondary rounded-lg">
+                    <Mail className="h-5 w-5 text-muted-foreground" />
+                  </div>
+                  <div>
+                    <p className="font-mono text-sm text-foreground">Email</p>
+                    <p className="font-mono text-xs text-muted-foreground">
+                      omkarbhure18@gmail.com
+                    </p>
+                  </div>
+                </div>
               </div>
 
               {/* Availability */}

@@ -1,7 +1,7 @@
 import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
-import { Printer } from "lucide-react";
+import { ExternalLink, Printer } from "lucide-react";
 import { TechTag } from "@/components/ui/TechTag";
 
 const resumeUrl = "/resume.pdf";
@@ -132,6 +132,15 @@ export function ResumeSection() {
                 <p className="mt-1 text-sm text-muted-foreground">
                   Collaborative Travel Management System for Itinerary Planning and Group Coordination · Infosys Limited · Nov 2026
                 </p>
+                <a
+                  href="/certificates/infosys-springboard-internship-7.0-certificate.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 inline-flex min-h-11 items-center gap-2 font-mono text-xs text-primary hover:underline"
+                >
+                  View certificate
+                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
               </section>
             </div>
 
