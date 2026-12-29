@@ -12,7 +12,7 @@ const planets = [
 export function SolarSystem() {
   return (
     <figure
-      className="solar-system-card hidden w-full opacity-0 animate-fade-in-up stagger-2 lg:flex"
+      className="solar-system-card order-first flex w-full opacity-0 animate-fade-in-up stagger-2 lg:order-last"
       aria-label="Animated three-dimensional model of the Sun and eight planets"
     >
       <div className="solar-system-scene" aria-hidden="true">

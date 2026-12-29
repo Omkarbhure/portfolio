@@ -68,15 +68,12 @@ export function WorkSection() {
 
     if (!scrollArea || !stage || !track) return;
 
-    const desktopQuery = window.matchMedia("(min-width: 768px)");
     const stickyTop = 64;
     let horizontalTravel = 0;
     let animationFrame = 0;
 
     const updatePosition = () => {
       cancelAnimationFrame(animationFrame);
-
-      if (!desktopQuery.matches) return;
 
       animationFrame = requestAnimationFrame(() => {
         const areaTop = scrollArea.getBoundingClientRect().top + window.scrollY;
@@ -113,13 +110,6 @@ export function WorkSection() {
     const measure = () => {
       cancelAnimationFrame(animationFrame);
 
-      if (!desktopQuery.matches) {
-        scrollArea.style.height = "";
-        track.style.transform = "";
-        horizontalTravel = 0;
-        return;
-      }
-
       horizontalTravel = Math.max(0, track.scrollWidth - stage.clientWidth);
       scrollArea.style.height = `${window.innerHeight + horizontalTravel}px`;
       updatePosition();
@@ -130,7 +120,6 @@ export function WorkSection() {
     resizeObserver.observe(track);
     window.addEventListener("scroll", updatePosition, { passive: true });
     window.addEventListener("resize", measure);
-    desktopQuery.addEventListener("change", measure);
     measure();
 
     return () => {
@@ -138,7 +127,6 @@ export function WorkSection() {
       resizeObserver.disconnect();
       window.removeEventListener("scroll", updatePosition);
       window.removeEventListener("resize", measure);
-      desktopQuery.removeEventListener("change", measure);
     };
   }, []);
 
