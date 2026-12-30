@@ -13,6 +13,7 @@ const projects = [
     impact: "100% client-side Web processing · 0 Android network permissions · 0 npm audit vulnerabilities · 25 automated tests",
     category: "Privacy-First PDF",
     metric: "Offline · 0 network permissions",
+    previewImage: "/images/localpdf-interface.png",
   },
   {
     name: "Handwritten Character & Symbol Recognition — Ensemble ML Workspace",
