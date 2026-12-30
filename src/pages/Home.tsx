@@ -1,8 +1,9 @@
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
+import { TechStackSection } from "@/components/TechStackSection";
 import { TypingCursor } from "@/components/ui/TypingCursor";
 import { SolarSystem } from "@/components/ui/SolarSystem";
-import { ArrowDown, Linkedin } from "lucide-react";
+import { ArrowDown, Github, Linkedin } from "lucide-react";
 import { Seo } from "@/components/Seo";
 import { AboutSection } from "./About";
 import { WorkSection } from "./Work";
@@ -55,6 +56,16 @@ export default function Home() {
                     LinkedIn
                   </a>
                 </Button>
+                <Button asChild size="lg" variant="outline" className="w-full xs:w-auto font-mono min-h-[44px]">
+                  <a
+                    href="https://github.com/Omkarbhure"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Github className="mr-2 h-4 w-4" />
+                    GitHub
+                  </a>
+                </Button>
               </div>
             </div>
           </div>
@@ -72,6 +83,7 @@ export default function Home() {
 
       <WorkSection />
       <AboutSection />
+      <TechStackSection />
       <ResumeSection />
       <ContactSection />
     </Layout>

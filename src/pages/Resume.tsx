@@ -2,17 +2,8 @@ import { Seo } from "@/components/Seo";
 import { Layout } from "@/components/layout/Layout";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, Printer } from "lucide-react";
-import { TechTag } from "@/components/ui/TechTag";
 
 const resumeUrl = "/resume.pdf";
-const skills = [
-  ["Languages", ["Java", "JavaScript", "TypeScript", "Python"]],
-  ["Backend", ["Spring Boot", "Node.js", "Express.js", "REST APIs"]],
-  ["Frontend", ["React", "Next.js", "HTML", "CSS"]],
-  ["Databases", ["PostgreSQL", "MongoDB"]],
-  ["ML", ["Scikit-learn", "Streamlit"]],
-  ["Tools", ["Git", "GitHub", "Vercel", "Postman"]],
-] as const;
 
 export function ResumeSection() {
   return (
@@ -42,8 +33,7 @@ export function ResumeSection() {
             </Button>
           </div>
 
-          <div className="grid gap-10 md:grid-cols-[minmax(0,1fr)_260px]">
-            <div className="space-y-10">
+          <div className="space-y-10">
               <section>
                 <h2 className="mb-3 font-mono text-sm text-primary">Professional Summary</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
@@ -71,53 +61,6 @@ export function ResumeSection() {
               </section>
 
               <section>
-                <h2 className="mb-4 font-mono text-sm text-primary">Projects</h2>
-                <div className="space-y-6">
-                  <article>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold">TripNest — Travel Planning and Trip Management Platform</h3>
-                      <a className="font-mono text-xs text-primary hover:underline" href="https://github.com/Omkarbhure/tripnest" target="_blank" rel="noopener noreferrer">Source</a>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Built a full-stack travel platform with trip management, day-by-day itineraries,
-                      activity scheduling, group roles and join requests. Implemented JWT authentication,
-                      role-based access control, BCrypt password hashing, weather and geolocation
-                      integrations, and scheduled budget-threshold notifications.
-                    </p>
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">Next.js · React · TypeScript · Java · Spring Boot · PostgreSQL</p>
-                  </article>
-
-                  <article>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold">Handwritten Character &amp; Symbol Recognition</h3>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Built a Soft Voting Ensemble of Logistic Regression, Random Forest, and MLP to
-                      classify 48 handwritten digit, alphabet, and symbol classes. Created a Streamlit
-                      dashboard for model comparison and weight tuning, with image preprocessing and
-                      out-of-distribution detection.
-                    </p>
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">Python · Scikit-learn · Streamlit</p>
-                  </article>
-
-                  <article>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <h3 className="font-semibold">CineBook — Online Movie Ticket Booking Platform</h3>
-                      <a className="font-mono text-xs text-primary hover:underline" href="https://github.com/Omkarbhure/Cinebook" target="_blank" rel="noopener noreferrer">Source</a>
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                      Engineered location-based theatre discovery, dynamic show scheduling, and booking
-                      management. Designed atomic 10-minute seat locks and a transactional wallet/refund
-                      engine using MongoDB atomic operations and compare-and-swap techniques. Automated
-                      showtimes across 117 theatres in 39 cities and implemented JWT authentication,
-                      OTP verification, and QR-validated PDF tickets.
-                    </p>
-                    <p className="mt-2 font-mono text-xs text-muted-foreground">Next.js · React · TypeScript · Node.js · Express.js · MongoDB</p>
-                  </article>
-                </div>
-              </section>
-
-              <section>
                 <h2 className="mb-3 font-mono text-sm text-primary">Education</h2>
                 <div className="flex flex-wrap justify-between gap-2">
                   <h3 className="font-semibold">B.Tech, Computer Science and Engineering</h3>
@@ -142,21 +85,6 @@ export function ResumeSection() {
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                 </a>
               </section>
-            </div>
-
-            <aside>
-              <h2 className="mb-4 font-mono text-sm text-primary">Technical Skills</h2>
-              <div className="space-y-5">
-                {skills.map(([category, items]) => (
-                  <div key={category}>
-                    <h3 className="mb-2 text-xs text-muted-foreground">{category}</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {items.map((item) => <TechTag key={item}>{item}</TechTag>)}
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </aside>
           </div>
         </div>
       </section>

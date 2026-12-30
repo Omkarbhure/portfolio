@@ -1,5 +1,4 @@
 import { Layout } from "@/components/layout/Layout";
-import { CodeDivider } from "@/components/ui/CodeDivider";
 import { TechTag } from "@/components/ui/TechTag";
 import { Seo } from "@/components/Seo";
 
@@ -56,24 +55,6 @@ export function AboutSection() {
                 </p>
               </div>
 
-              <div className="opacity-0 animate-fade-in-up stagger-4">
-                <CodeDivider label="Philosophy" />
-              </div>
-
-              <div className="space-y-4 font-mono text-xs sm:text-sm opacity-0 animate-fade-in-up stagger-4 break-words">
-                <p className="text-muted-foreground transition-colors hover:text-foreground">
-                  <span className="text-primary">{"//"}</span> Build for reliability, not just speed
-                </p>
-                <p className="text-muted-foreground transition-colors hover:text-foreground">
-                  <span className="text-primary">{"//"}</span> Measure impact, not just output
-                </p>
-                <p className="text-muted-foreground transition-colors hover:text-foreground">
-                  <span className="text-primary">{"//"}</span> Simplify complexity, don't hide it
-                </p>
-                <p className="text-muted-foreground transition-colors hover:text-foreground">
-                  <span className="text-primary">{"//"}</span> Document decisions, not just code
-                </p>
-              </div>
             </div>
 
             {/* Sidebar */}
