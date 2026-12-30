@@ -6,6 +6,15 @@ import { Seo } from "@/components/Seo";
 
 const projects = [
   {
+    name: "LocalPDF — Privacy-First Offline PDF Studio",
+    slug: "localpdf-privacy-first-offline-pdf-studio",
+    description: "A privacy-first PDF conversion studio for Web and Android. It processes sensitive documents locally, with browser-based conversion and compression alongside a native Kotlin PDF pipeline and on-device OCR.",
+    stack: ["React 18", "TypeScript", "Vite 6", "Tailwind CSS", "PDF.js", "pdf-lib", "React Native 0.76", "Kotlin", "Zustand", "SQLite", "ML Kit OCR", "Swift / PDFKit"],
+    impact: "100% client-side Web processing · 0 Android network permissions · 0 npm audit vulnerabilities · 25 automated tests",
+    category: "Privacy-First PDF",
+    metric: "Offline · 0 network permissions",
+  },
+  {
     name: "Handwritten Character & Symbol Recognition — Ensemble ML Workspace",
     slug: "handwritten-character-symbol-recognition-ensemble-ml-workspace",
     description: "A real-time Streamlit machine-learning workspace recognizing 48 handwritten classes with a weighted classical ensemble, 28×28 input normalization, validation guards, model inspection, and feedback-driven retraining.",

@@ -29,6 +29,45 @@ type ProjectCaseStudy = {
 };
 
 const projectsData: Record<string, ProjectCaseStudy> = {
+  "localpdf-privacy-first-offline-pdf-studio": {
+    name: "LocalPDF — Privacy-First Offline PDF Studio",
+    description: "A privacy-first PDF conversion studio for Web and Android that processes sensitive documents locally, with browser-based conversion and compression alongside a native Kotlin PDF pipeline and on-device OCR.",
+    fullDescription: "LocalPDF is an end-to-end document conversion engine for Web and Android. Browser workflows and Android native processing keep sensitive document content on the user's device, with no server uploads or user accounts. The Android app removes network permissions at manifest merge time and uses scoped storage for exports.",
+    stack: ["React 18", "TypeScript", "Vite 6", "Tailwind CSS", "PDF.js", "pdf-lib", "React Native 0.76", "Kotlin", "Zustand", "SQLite", "ML Kit OCR", "Swift / PDFKit"],
+    impact: "100% client-side Web processing and airplane-mode execution · 0 Android network permissions · 0 Web npm audit vulnerabilities · 25 automated unit and SRS benchmark tests passing. Benchmarks: 20 images → PDF in 268 ms, 200-page merge in 560 ms, 300-page split in 402 ms.",
+    challenges: [
+      "Rendering, compressing, and splitting PDFs with 300+ pages on 3 GB RAM mobile devices without OutOfMemoryError or React Native bridge crashes",
+      "Removing transitive INTERNET, ACCESS_WIFI_STATE, and background permissions injected by third-party native SDKs during Android manifest merging",
+      "Supporting multi-page PDF-to-JPG export, DOCX/XLSX conversion, and live compression previews under a strict self-only Content Security Policy with no unsafe-inline styles",
+      "Handling Android 10+ scoped storage safely across third-party Share Sheets and user-selected document saves without broad storage permissions",
+    ],
+    features: [
+      "Offline Web conversion for PDF to DOCX, PDF to XLSX, per-page PDF to JPG in ZIP archives, PDF merging, and images to PDF, all in browser memory",
+      "Size-wise PDF compression with -25%, -50%, and -75% presets, a custom 15%–85% target slider, and interactive Page-1 Before/After quality preview",
+      "Seven Android tools: images to PDF, merge, split, compress, PDF to images, on-device ML Kit OCR to TXT or searchable PDF, and text to PDF",
+      "Encrypted PDF viewer holding passwords only in volatile RAM, plus SQLite conversion history, Clear History, and a persistent Don't save history preference",
+      "Hardened exports using FileProvider content:// URIs for ACTION_SEND and Storage Access Framework ACTION_CREATE_DOCUMENT, with filename sanitization",
+    ],
+    architecture: [
+      { label: "Web & Mobile UI", detail: "React 18 · React Native 0.76 · TypeScript · Tailwind CSS · Zustand" },
+      { label: "JS PDF & OCR Services", detail: "PDF.js · pdf-lib · ML Kit OCR · browser-memory conversion flows" },
+      { label: "Local Data & Exports", detail: "SQLite history · app_preferences · scoped storage · FileProvider · SAF" },
+      { label: "Native Engine & Security", detail: "Kotlin PdfRenderer + PdfCompressor · Swift PDFKit · zero-network Android manifest" },
+    ],
+    technicalDecisions: [
+      "Render Web PDF pages sequentially into a single reused canvas clamped to 4,096 px / 4M pixels, then package JPG output with JSZip; enforce 200-page / 100 MB limits and a 90-second AbortController timeout.",
+      "Render and compress Android PDFs one page at a time through Kotlin PdfRenderer and PdfDocument inside try/finally loops, recycling bitmaps promptly and supporting instant job cancellation; guard JS pdf-lib operations with upfront 50 MB–80 MB limits.",
+      "Remove INTERNET, ACCESS_WIFI_STATE, and background permissions with Gradle tools:node=\"remove\" rules, verify the three-permission allowlist in CI, disable Android backup, and align strict CSP headers in vercel.json and public/_headers.",
+      "Keep conversion history and the Don't save history opt-out flag in local SQLite; purge stale picked/ and jobs/ temporary folders at cold start and constrain FileProvider sharing to filesDir/outputs/.",
+    ],
+    nextSteps: [
+      "Generate a production release keystore outside the repository, rebuild split APKs and AAB, and validate signatures with apksigner and aapt2.",
+      "Run on-device Detox E2E suites, mitmproxy/tcpdump offline verification, and Android 8/10/14 SAF and FileProvider tests on physical hardware; compile the Swift PDFKit implementation on macOS/Xcode.",
+      "Migrate remaining JS pdf-lib merge, split, and image-embedding flows to the proposed zero-Base64 native streaming pipeline and add local WebAssembly OCR for scanned PDFs on Web.",
+    ],
+    githubUrl: "https://github.com/Omkarbhure/offline-pdf",
+    liveDemoUrl: "https://offline-pdf.cipherplanet1.workers.dev/",
+  },
   "handwritten-character-symbol-recognition-ensemble-ml-workspace": {
     name: "Handwritten Character & Symbol Recognition — Ensemble ML Workspace",
     description: "A real-time interactive machine-learning application that recognizes 48 isolated handwritten classes, including digits, combined-case letters, and mathematical symbols.",
