@@ -147,7 +147,8 @@ const projectsData: Record<string, ProjectCaseStudy> = {
       "Track indexing duration, failure rates, and embedding usage across repository sizes.",
       "Add end-to-end tests for citations from retrieval through the editor's highlighted source lines.",
     ],
-    githubUrl: "https://github.com/Omkarbhure/Github-CodeRag"
+    githubUrl: "https://github.com/Omkarbhure/Github-CodeRag",
+    liveDemoUrl: "https://github-code-rag.vercel.app/"
   },
   "cinebook-online-movie-ticket-booking-platform": {
     name: "CineBook — Online Movie Ticket Booking Platform",
