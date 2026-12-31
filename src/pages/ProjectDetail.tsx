@@ -187,7 +187,7 @@ const projectsData: Record<string, ProjectCaseStudy> = {
       "Add monitoring and alerting for scheduled showtime generation and OTP delivery failures.",
     ],
     githubUrl: "https://github.com/Omkarbhure/Cinebook",
-    liveDemoUrl: "https://cinebook-sigma.vercel.app/"
+    liveDemoUrl: "https://cinebook-client.cipherplanet1.workers.dev/"
   },
   "sigmagpt-multimodal-ai-chatbot-productivity-assistant": {
     name: "SigmaGPT — Multimodal AI Chatbot & Productivity Assistant",
