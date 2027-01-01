@@ -189,9 +189,6 @@
     width:min(100%, 36rem);
     aspect-ratio:1;
     filter:drop-shadow(0 0 2rem hsl(var(--primary) / .08));
-    transform:perspective(900px) rotateX(var(--scene-rotate-x, 0deg)) rotateY(var(--scene-rotate-y, 0deg));
-    transition:transform 220ms ease-out;
-    transform-style:preserve-3d;
   }
   .solar-system-scene::before {
     position:absolute;
@@ -717,10 +714,11 @@
   }
 
   .solar-planet {
-    animation: none !important;
+    animation-name: solar-planet-orbit !important;
+    animation-duration: var(--orbit-duration) !important;
+    animation-iteration-count: infinite !important;
   }
 
-  .solar-system-scene,
   .project-card-link:hover .project-card {
     transform: none !important;
   }
