@@ -9,7 +9,7 @@ export function ResumeSection() {
   return (
       <section id="resume" className="py-12 sm:py-16 lg:py-20">
         <div className="container max-w-5xl px-4 sm:px-6">
-          <div className="mb-10 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
+          <div data-scroll-reveal className="mb-10 flex flex-col justify-between gap-4 border-b border-border pb-6 sm:flex-row sm:items-end">
             <div className="min-w-0">
               <p className="font-mono text-xs text-primary">// Resume</p>
               <h1 className="mt-2 text-3xl font-bold">Omkar Bhure</h1>
@@ -34,7 +34,7 @@ export function ResumeSection() {
           </div>
 
           <div className="space-y-10">
-              <section>
+              <section data-scroll-reveal>
                 <h2 className="mb-3 font-mono text-sm text-primary">Professional Summary</h2>
                 <p className="text-sm leading-relaxed text-muted-foreground">
                   Final-year B.Tech Computer Science student (graduating 2027) and software developer
@@ -45,7 +45,7 @@ export function ResumeSection() {
                 </p>
               </section>
 
-              <section>
+              <section data-scroll-reveal>
                 <h2 className="mb-4 font-mono text-sm text-primary">Experience</h2>
                 <article className="border-l border-primary/40 pl-5">
                   <div className="flex flex-wrap justify-between gap-2">
@@ -60,7 +60,7 @@ export function ResumeSection() {
                 </article>
               </section>
 
-              <section>
+              <section data-scroll-reveal>
                 <h2 className="mb-3 font-mono text-sm text-primary">Education</h2>
                 <div className="flex flex-wrap justify-between gap-2">
                   <h3 className="font-semibold">B.Tech, Computer Science and Engineering</h3>
@@ -69,7 +69,7 @@ export function ResumeSection() {
                 <p className="mt-1 text-sm text-muted-foreground">MGM’s College of Engineering, Nanded · CGPA: 6.01</p>
               </section>
 
-              <section>
+              <section data-scroll-reveal>
                 <h2 className="mb-3 font-mono text-sm text-primary">Certification</h2>
                 <h3 className="font-semibold">Infosys Springboard Virtual Internship 7.0 (B2)</h3>
                 <p className="mt-1 text-sm text-muted-foreground">

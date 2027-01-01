@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Layout } from "@/components/layout/Layout";
 import { CodeDivider } from "@/components/ui/CodeDivider";
 import { ProjectCard } from "@/components/ui/ProjectCard";
@@ -67,85 +66,12 @@ const projects = [
 ];
 
 export function WorkSection() {
-  const scrollAreaRef = useRef<HTMLDivElement>(null);
-  const stageRef = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const scrollArea = scrollAreaRef.current;
-    const stage = stageRef.current;
-    const track = trackRef.current;
-
-    if (!scrollArea || !stage || !track) return;
-
-    const stickyTop = 64;
-    let horizontalTravel = 0;
-    let animationFrame = 0;
-
-    const updatePosition = () => {
-      cancelAnimationFrame(animationFrame);
-
-      animationFrame = requestAnimationFrame(() => {
-        const areaTop = scrollArea.getBoundingClientRect().top + window.scrollY;
-        const scrollStart = areaTop - stickyTop;
-        const scrollRange = horizontalTravel + stickyTop;
-        const progress = Math.max(
-          0,
-          Math.min(1, (window.scrollY - scrollStart) / scrollRange)
-        );
-
-        track.style.transform = `translate3d(${-horizontalTravel * progress}px, 0, 0)`;
-
-        const stageCenter = stage.getBoundingClientRect().left + stage.clientWidth / 2;
-        const trackLeft = track.getBoundingClientRect().left;
-
-        Array.from(track.children).forEach((slide) => {
-          if (!(slide instanceof HTMLElement)) return;
-
-          const card = slide.querySelector<HTMLElement>(".group");
-          if (!card) return;
-
-          const slideCenter = trackLeft + slide.offsetLeft + slide.clientWidth / 2;
-          const distance = Math.min(
-            1,
-            Math.abs(slideCenter - stageCenter) / stage.clientWidth
-          );
-
-          card.style.setProperty("--project-card-scale", `${1 - distance * 0.06}`);
-          card.style.setProperty("--project-card-opacity", `${1 - distance * 0.3}`);
-        });
-      });
-    };
-
-    const measure = () => {
-      cancelAnimationFrame(animationFrame);
-
-      horizontalTravel = Math.max(0, track.scrollWidth - stage.clientWidth);
-      scrollArea.style.height = `${window.innerHeight + horizontalTravel}px`;
-      updatePosition();
-    };
-
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(stage);
-    resizeObserver.observe(track);
-    window.addEventListener("scroll", updatePosition, { passive: true });
-    window.addEventListener("resize", measure);
-    measure();
-
-    return () => {
-      cancelAnimationFrame(animationFrame);
-      resizeObserver.disconnect();
-      window.removeEventListener("scroll", updatePosition);
-      window.removeEventListener("resize", measure);
-    };
-  }, []);
-
   return (
-      <section id="work" className="py-12 sm:py-16 lg:py-20">
+      <section id="work" aria-labelledby="work-heading" className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 sm:px-6">
           {/* Page Header */}
-          <div className="max-w-2xl mb-12 opacity-0 animate-fade-in-up">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
+          <div data-scroll-reveal className="max-w-2xl mb-12 opacity-0 animate-fade-in-up">
+            <h1 id="work-heading" className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
               Work
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
@@ -155,30 +81,18 @@ export function WorkSection() {
             </p>
           </div>
 
-          <div className="opacity-0 animate-fade-in-up stagger-1">
+          <div data-scroll-reveal className="opacity-0 animate-fade-in-up stagger-1">
             <CodeDivider label="Projects" />
           </div>
 
           {/* Project Showcase */}
-          <div ref={scrollAreaRef} className="work-scroll-area">
-            <div
-              ref={stageRef}
-              className="work-scroll-stage"
-              role="region"
-              aria-label="Project showcase"
-            >
-              <div ref={trackRef} className="work-horizontal-track">
-                {projects.map((project, index) => (
-                  <div
-                    key={project.name}
-                    className={`work-project-slide opacity-0 animate-fade-in-up stagger-${Math.min(index + 2, 4)}`}
-                  >
-                    <ProjectCard {...project} className="hover-lift" />
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
+          <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            {projects.map((project) => (
+              <li key={project.name} data-scroll-reveal className="min-w-0">
+                <ProjectCard {...project} className="hover-lift" />
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
   );

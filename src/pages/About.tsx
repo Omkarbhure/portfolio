@@ -10,7 +10,7 @@ const stack = [
 
 export function AboutSection() {
   return (
-      <section id="about" className="py-12 sm:py-16 lg:py-20">
+      <section id="about" data-scroll-reveal className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 sm:px-6">
           {/* Page Header */}
           <div className="max-w-3xl mb-12 opacity-0 animate-fade-in-up">

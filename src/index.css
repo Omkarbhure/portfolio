@@ -189,6 +189,9 @@
     width:min(100%, 36rem);
     aspect-ratio:1;
     filter:drop-shadow(0 0 2rem hsl(var(--primary) / .08));
+    transform:perspective(900px) rotateX(var(--scene-rotate-x, 0deg)) rotateY(var(--scene-rotate-y, 0deg));
+    transition:transform 220ms ease-out;
+    transform-style:preserve-3d;
   }
   .solar-system-scene::before {
     position:absolute;
@@ -580,7 +583,7 @@
   }
 
   .project-preview {
-    position:relative; isolation:isolate; flex:1 1 auto; min-height:240px; height:240px; overflow:hidden;
+    position:relative; isolation:isolate; flex:0 0 auto; min-height:0; width:100%; aspect-ratio:16 / 9; overflow:hidden;
     border-bottom:1px solid hsl(var(--border));
     background:linear-gradient(135deg,hsl(130 100% 50%/.08),transparent 55%),hsl(220 16% 6%);
   }
@@ -599,14 +602,21 @@
   }
   .project-card {
     transition:transform 350ms cubic-bezier(.2,.7,.2,1), border-color 300ms ease, box-shadow 350ms ease, background-color 300ms ease;
+    transform-style:preserve-3d;
   }
   @media (hover:hover) and (pointer:fine) {
     .project-card-link:hover .project-card {
-      transform:translateY(-5px);
+      transform:perspective(900px) rotateX(var(--project-card-rotate-x, 0deg)) rotateY(var(--project-card-rotate-y, 0deg)) translateY(-5px);
       border-color:hsl(var(--primary)/.55);
       background-color:hsl(var(--card)/.92);
       box-shadow:0 18px 42px hsl(130 100% 50%/.1), 0 4px 12px hsl(0 0% 0%/.18);
     }
+    .project-card-content { transform:translateZ(12px); }
+  }
+  .scroll-reveal-pending {
+    opacity:0;
+    transform:translateY(1.25rem);
+    transition:opacity 550ms ease, transform 550ms cubic-bezier(.2,.7,.2,1);
   }
   .project-card-link:focus-visible { outline:none; }
   .project-card-link:focus-visible .project-card {
@@ -647,8 +657,12 @@
     color:hsl(var(--muted-foreground)); font-family:"JetBrains Mono",monospace;
     font-size:.7rem; line-height:1.5; -webkit-box-orient:vertical; -webkit-line-clamp:1;
   }
+  .project-card-description {
+    display:-webkit-box; overflow:hidden; margin-top:.5rem;
+    color:hsl(var(--muted-foreground)); font-size:.8rem; line-height:1.55;
+    -webkit-box-orient:vertical; -webkit-line-clamp:3;
+  }
   .project-card-arrow-footer { display:none; }
-  .project-preview-full { height:240px; }
   .project-preview-grid {
     position:absolute; inset:0;
     background-image:linear-gradient(hsl(130 100% 50%/.07) 1px,transparent 1px),linear-gradient(90deg,hsl(130 100% 50%/.07) 1px,transparent 1px);
@@ -681,53 +695,7 @@
   .project-preview-lines i:nth-child(2) { width:68%; }
   .project-preview-lines i:nth-child(3) { width:84%; }
 
-  .work-scroll-stage {
-    position:sticky;
-    top:4rem;
-    height:calc(100vh - 4rem);
-    overflow:hidden;
-    scrollbar-width: none;
-  }
-  .work-scroll-stage::-webkit-scrollbar { display:none; }
-  .work-horizontal-track {
-    display:flex;
-    position:relative;
-    width:max-content;
-    height:100%;
-    align-items:center;
-    gap:clamp(1rem, 3vw, 3rem);
-    padding:1rem max(1rem, calc((100% - min(70vw, 60rem)) / 2));
-  }
-  .work-project-slide {
-    flex:0 0 min(88vw, 32rem);
-    height:min(64vh, 30rem);
-  }
-  .work-project-slide .group {
-    opacity:var(--project-card-opacity, 1);
-    scale:var(--project-card-scale, 1);
-    transition:opacity 260ms ease-out, scale 260ms ease-out, transform 350ms cubic-bezier(.2,.7,.2,1), border-color 300ms ease, box-shadow 350ms ease, background-color 300ms ease;
-  }
-
-  @media (min-width: 768px) {
-    .work-horizontal-track {
-      gap:clamp(1.5rem, 4vw, 3rem);
-      padding:2rem max(2rem, calc((100% - min(70vw, 60rem)) / 2));
-    }
-    .work-project-slide {
-      flex-basis:min(70vw, 60rem);
-      height:min(70vh, 38rem);
-    }
-    .work-project-slide .project-preview {
-      min-height:0;
-      height:auto;
-    }
-  }
-
   @media (max-width: 767px) {
-    .work-project-slide .project-preview {
-      min-height:0;
-      height:auto;
-    }
     .project-card-arrow-footer { display:grid; }
     .project-preview > .project-card-arrow { display:none; }
   }
@@ -749,9 +717,17 @@
   }
 
   .solar-planet {
-    animation-name: solar-planet-orbit !important;
-    animation-duration: var(--orbit-duration) !important;
-    animation-iteration-count: infinite !important;
+    animation: none !important;
+  }
+
+  .solar-system-scene,
+  .project-card-link:hover .project-card {
+    transform: none !important;
+  }
+
+  .scroll-reveal-pending {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
 

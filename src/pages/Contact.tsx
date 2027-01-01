@@ -83,7 +83,7 @@ export function ContactSection() {
       <section id="contact" className="py-12 sm:py-16 lg:py-20">
         <div className="container px-4 sm:px-6">
           {/* Page Header */}
-          <div className="max-w-2xl mb-12">
+          <div data-scroll-reveal className="max-w-2xl mb-12">
             <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-4">
               Contact
             </h1>
@@ -95,7 +95,7 @@ export function ContactSection() {
 
           <div className="grid gap-8 sm:gap-10 lg:grid-cols-2 lg:gap-16">
             {/* Contact Form */}
-            <div>
+            <div data-scroll-reveal>
               <CodeDivider label="Send a Message" />
               
               <form
@@ -170,7 +170,7 @@ export function ContactSection() {
             </div>
 
             {/* Social Links */}
-            <div>
+            <div data-scroll-reveal>
               <CodeDivider label="Connect" />
               
               <div className="space-y-6">

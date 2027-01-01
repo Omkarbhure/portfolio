@@ -400,6 +400,38 @@ export default function ProjectDetail() {
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed mb-6 break-words">
               {project.fullDescription}
             </p>
+
+            {/* Project Links */}
+            <div className="mb-6 flex flex-col gap-3 xs:flex-row xs:flex-wrap sm:gap-4">
+              {project.githubUrl && (
+                <Button
+                  variant="outline"
+                  className="w-full xs:w-auto font-mono min-h-[44px]"
+                  asChild
+                >
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <Github className="mr-2 h-4 w-4" />
+                    View Code
+                  </a>
+                </Button>
+              )}
+              {project.liveDemoUrl && (
+                <Button
+                  variant="outline"
+                  className="w-full xs:w-auto font-mono min-h-[44px]"
+                  asChild
+                >
+                  <a href={project.liveDemoUrl} target="_blank" rel="noreferrer">
+                    <ExternalLink className="mr-2 h-4 w-4" />
+                    Live Demo
+                  </a>
+                </Button>
+              )}
+            </div>
             
             {/* Tech Stack */}
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6">
@@ -416,12 +448,12 @@ export default function ProjectDetail() {
             </div>
           </div>
 
-          <div className="opacity-0 animate-fade-in-up stagger-2">
+          <div data-scroll-reveal className="opacity-0 animate-fade-in-up stagger-2">
             <CodeDivider label="Challenges" />
           </div>
 
           {/* Challenges */}
-          <div className="mb-8 sm:mb-12 opacity-0 animate-fade-in-up stagger-3">
+          <div data-scroll-reveal className="mb-8 sm:mb-12 opacity-0 animate-fade-in-up stagger-3">
             <ul className="space-y-3">
               {project.challenges.map((challenge, index) => (
                 <li key={index} className="flex items-start gap-2.5 sm:gap-3">
@@ -432,12 +464,12 @@ export default function ProjectDetail() {
             </ul>
           </div>
 
-          <div className="opacity-0 animate-fade-in-up stagger-3">
+          <div data-scroll-reveal className="opacity-0 animate-fade-in-up stagger-3">
             <CodeDivider label="Features" />
           </div>
 
           {/* Features */}
-          <div className="mb-8 sm:mb-12 opacity-0 animate-fade-in-up stagger-4">
+          <div data-scroll-reveal className="mb-8 sm:mb-12 opacity-0 animate-fade-in-up stagger-4">
             <ul className="space-y-3">
               {project.features.map((feature, index) => (
                 <li key={index} className="flex items-start gap-2.5 sm:gap-3">
@@ -448,15 +480,15 @@ export default function ProjectDetail() {
             </ul>
           </div>
 
-          <div className="opacity-0 animate-fade-in-up stagger-3">
+          <div data-scroll-reveal className="opacity-0 animate-fade-in-up stagger-3">
             <CodeDivider label="Architecture" />
           </div>
 
-          <div className="opacity-0 animate-fade-in-up stagger-4">
+          <div data-scroll-reveal className="opacity-0 animate-fade-in-up stagger-4">
             <ArchitectureDiagram key={slug} steps={project.architecture} />
           </div>
 
-          <div className="mb-8 grid gap-6 lg:grid-cols-2">
+          <div data-scroll-reveal className="mb-8 grid gap-6 lg:grid-cols-2">
             <div>
               <h2 className="mb-3 font-mono text-sm text-primary">Technical Decisions</h2>
               <ul className="space-y-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
@@ -481,42 +513,6 @@ export default function ProjectDetail() {
             </div>
           </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-col xs:flex-row flex-wrap gap-3 sm:gap-4 pt-8 border-t border-border opacity-0 animate-fade-in-up stagger-4">
-            {project.githubUrl && (
-              <Button
-                variant="outline"
-                className="w-full xs:w-auto font-mono min-h-[44px]"
-                asChild
-              >
-                <a
-                  href={project.githubUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <Github className="mr-2 h-4 w-4" />
-                  View Code
-                </a>
-              </Button>
-            )}
-            {project.liveDemoUrl && (
-              <Button
-                variant="outline"
-                className="w-full xs:w-auto font-mono min-h-[44px]"
-                asChild
-              >
-                <a href={project.liveDemoUrl} target="_blank" rel="noreferrer">
-                  <ExternalLink className="mr-2 h-4 w-4" />
-                  Live Demo
-                </a>
-              </Button>
-            )}
-            {!project.githubUrl && !project.liveDemoUrl && (
-              <p className="text-sm text-muted-foreground">
-                Source code and live demo links have not been added yet.
-              </p>
-            )}
-          </div>
         </div>
       </section>
     </Layout>

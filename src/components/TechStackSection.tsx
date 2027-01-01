@@ -164,6 +164,7 @@ export function TechStackSection() {
     <>
       <section
         id="tech-stack"
+        data-scroll-reveal
         className="bg-grid py-12 sm:py-16 lg:py-20"
         aria-labelledby="tech-stack-heading"
       >
@@ -187,6 +188,7 @@ export function TechStackSection() {
 
       <section
         id="ai-ml-tools"
+        data-scroll-reveal
         className="bg-grid py-12 sm:py-16 lg:py-20"
         aria-labelledby="ai-ml-tools-heading"
       >
