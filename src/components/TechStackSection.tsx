@@ -137,8 +137,9 @@ function TechLogoGrid({ rows, ariaLabel, brandColors = false }: TechLogoGridProp
                     src={technology.image}
                     alt=""
                     aria-hidden="true"
-                    loading="lazy"
-                    decoding="async"
+                    width={32}
+                    height={32}
+                    loading="eager"
                   />
                 ) : technology.icon ? (
                   <svg
