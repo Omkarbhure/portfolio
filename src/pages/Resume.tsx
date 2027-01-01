@@ -66,7 +66,7 @@ export function ResumeSection() {
                   <h3 className="font-semibold">B.Tech, Computer Science and Engineering</h3>
                   <span className="font-mono text-xs text-muted-foreground">Expected 2027</span>
                 </div>
-                <p className="mt-1 text-sm text-muted-foreground">MGM’s College of Engineering, Nanded · CGPA: 6.01</p>
+                <p className="mt-1 text-sm text-muted-foreground">MGM’s College of Engineering, Nanded</p>
               </section>
 
               <section data-scroll-reveal>

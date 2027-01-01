@@ -75,9 +75,8 @@ export function WorkSection() {
               Work
             </h1>
             <p className="text-sm sm:text-base text-muted-foreground leading-relaxed">
-              A selection of projects showcasing systems engineering, product development, 
-              and technical problem-solving. Each project represents real challenges solved 
-              with measurable impact.
+              Projects I have worked on and built. Each project represents real challenges
+              solved with measurable impact.
             </p>
           </div>
 
